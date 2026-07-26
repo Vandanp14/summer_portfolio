@@ -1,0 +1,151 @@
+---
+/**
+ * BEAT 4 — THE FLIGHT · <Journeys /> (climax)
+ * ---------------------------------------------------------------------------
+ * Reconciliation: the section-fragment's [data-tunnel-mount]/[data-marquee-*]
+ * hooks are SUPERSEDED by the TunnelGallery module's actual contract — it pins
+ * [data-tunnel-gallery] and reads [data-tunnel-stage]/[data-tunnel-place]/
+ * [data-tunnel-tag]/[data-tunnel-index], flipping data-tunnel-state on success.
+ *
+ * The pinned block deliberately has NO transformed ancestor: `data-reveal`
+ * wraps ONLY the editorial header, never the [data-tunnel-gallery] block, so
+ * ScrollTrigger's position:fixed pin resolves against the viewport (a
+ * transformed ancestor would become its containing block and break the pin).
+ *
+ * Capability chain: gate BEFORE importing three (no 3D chunk on gated clients),
+ * then lazy-mount on near-visibility. Marquee (aria-hidden, decorative) is the
+ * server-rendered default; the sr-only list is the always-live a11y equivalent.
+ */
+import { journeys, type Journey } from "../../data/portfolio";
+import { asset } from "../../lib/assets";
+import type { TunnelImage } from "../../lib/tunnel-gallery/config";
+
+const images: TunnelImage[] = journeys.slice(0, 10).map((j: Journey) => ({
+  src: asset(j.src),
+  alt: j.alt,
+  place: j.place,
+  tag: j.tag,
+  width: j.width,
+  height: j.height,
+}));
+const first = images[0];
+const total = String(images.length).padStart(2, "0");
+---
+
+<section id="journeys" aria-labelledby="journeys-title" class="relative">
+  <!-- editorial header (data-reveal is confined here — never over the pinned block) -->
+  <div data-reveal class="py-30">
+    <div class="w-full px-4 sm:px-8 lg:px-12">
+      <div class="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+        <header class="lg:col-span-3">
+          <p class="flex items-center gap-2 text-eyebrow uppercase text-muted">
+            <span class="text-ember tabular-nums">05</span>
+            <span aria-hidden="true" class="inline-block h-px w-8 bg-line"></span>
+            <span>Off the clock</span>
+          </p>
+          <h2 id="journeys-title" data-reveal-title class="mt-8 font-display text-title text-ink">
+            Hiking &amp; travelling
+          </h2>
+        </header>
+        <div class="lg:col-span-9">
+          <p class="max-w-[44rem] text-lede text-ink lg:pl-8">
+            Ten places that reset my head between builds — mountains, glaciers,
+            and long trails, mostly above the clouds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pinned climax block: TunnelGallery module contract. -->
+  <div data-tunnel-gallery data-tunnel-state="fallback">
+    <div data-tunnel-stage aria-hidden="true"></div>
+
+    <figure
+      data-tunnel-caption
+      aria-live="polite"
+      class="pointer-events-none text-meta uppercase text-muted"
+    >
+      <span data-tunnel-index class="text-ember tabular-nums">01 / {total}</span>
+      <figcaption class="mt-2">
+        <span data-tunnel-place class="text-ink">{first?.place}</span>
+        <span aria-hidden="true" class="mx-2 text-line">/</span>
+        <span data-tunnel-tag>{first?.tag}</span>
+      </figcaption>
+    </figure>
+
+    <!-- marquee fallback (decorative; sr list below is the a11y equivalent) -->
+    <div data-tunnel-fallback aria-hidden="true">
+      <div class="w-full">
+        <div
+          tabindex="0"
+          class="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-8 lg:px-12 [scrollbar-width:thin]"
+        >
+          <ul class="flex shrink-0 gap-4">
+            {
+              images.map((img) => (
+                <li class="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[30vw]">
+                  <figure>
+                    <img
+                      src={img.src}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                      class="h-[clamp(220px,42vh,380px)] w-full object-cover"
+                    />
+                    <figcaption class="mt-4 flex items-baseline justify-between text-meta text-muted">
+                      <span class="text-ink">{img.place}</span>
+                      <span class="uppercase">{img.tag}</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- always-live accessible equivalent of the (decorative) canvas path -->
+    <ul data-tunnel-sr class="sr-only">
+      {images.map((img) => <li>{img.place} — {img.tag}. {img.alt}</li>)}
+    </ul>
+
+    <!-- images handed to the client without a re-fetch -->
+    <script type="application/json" data-tunnel-images set:html={JSON.stringify(images)} />
+  </div>
+</section>
+
+<script>
+  import { canRunTunnel } from "../../lib/tunnel-gallery/capability";
+
+  document.querySelectorAll<HTMLElement>("[data-tunnel-gallery]").forEach((section) => {
+    // Gate BEFORE importing three → the ~150KB chunk never loads on gated clients.
+    if (!canRunTunnel()) return;
+
+    const raw = section.querySelector("[data-tunnel-images]")?.textContent ?? "[]";
+    let images: unknown[] = [];
+    try {
+      images = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    if (!images.length) return;
+
+    // client:visible — load three + mount only as the section approaches.
+    const io = new IntersectionObserver(
+      async (entries, obs) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        obs.disconnect();
+        const { default: mountTunnelGallery } = await import(
+          "../../lib/tunnel-gallery/tunnel-gallery"
+        );
+        mountTunnelGallery(section, { images: images as never });
+      },
+      { rootMargin: "300px 0px" }
+    );
+    io.observe(section);
+  });
+</script>

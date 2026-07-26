@@ -1,0 +1,81 @@
+---
+/**
+ * BEAT 5 — THE LANDING · <Contact />
+ * The one intentional sentence-close ("Let's build something useful."). Copy is
+ * capped left so the right half is composed negative space for the dragon's
+ * landing pose (data-dragon-slot="contact"; the island renders behind).
+ * Hooks: data-reveal (section), data-reveal-title (h2).
+ */
+import { profile, contactLinks } from "../../data/portfolio";
+---
+
+<section
+  id="contact"
+  data-reveal
+  aria-labelledby="contact-title"
+  class="relative isolate flex min-h-svh items-center py-30"
+>
+  <div class="w-full px-4 sm:px-8 lg:px-12">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <!-- CONTENT — left half -->
+      <div class="max-w-[40rem]">
+        <p class="flex items-center gap-2 text-eyebrow uppercase text-muted">
+          <span class="text-ember tabular-nums">06</span>
+          <span aria-hidden="true" class="inline-block h-px w-8 bg-line"></span>
+          <span>The landing</span>
+        </p>
+
+        <h2 id="contact-title" data-reveal-title class="mt-8 font-display text-title text-ink">
+          Let's build something useful.
+        </h2>
+
+        <p class="mt-12 max-w-[34rem] text-lede text-muted">{profile.contactBlurb}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${profile.email}`}
+            class="inline-flex min-h-12 items-center justify-center rounded-full bg-ember px-8 text-body font-medium text-canvas transition-colors duration-200 hover:bg-ember-hover"
+          >
+            Email me
+          </a>
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-transparent px-8 text-body font-medium text-ink transition-colors duration-200 hover:border-ember hover:text-ember"
+          >
+            View résumé
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </div>
+
+        <ul class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line pt-4">
+          {
+            contactLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="-mx-3 inline-flex min-h-12 min-w-11 items-center justify-center px-3 text-meta text-muted transition-colors duration-200 hover:text-ember"
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {link.label}
+                  {link.external && (
+                    <>
+                      <span aria-hidden="true" class="ml-2 text-ember">
+                        &#8599;
+                      </span>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- DRAGON SLOT — right half held open for the landing pose -->
+      <div data-dragon-slot="contact" aria-hidden="true" class="hidden min-h-[60vh] lg:block"></div>
+    </div>
+  </div>
+</section>

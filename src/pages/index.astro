@@ -1,0 +1,29 @@
+---
+/**
+ * Home — the single route. The narrative "Night Flight" in beat order
+ * (SITE_PLAN §2 · styles-notes §6): hero → about → experience → projects →
+ * skills → journeys → contact. The Base layout owns the shell (header, overlay
+ * menu, preloader, dragon-flight canvas, cursor, footer, grain) and the motion
+ * boot; each section is a self-contained zero-JS Astro component carrying its
+ * own motion/island hooks (data-reveal / data-hero / data-dragon-slot /
+ * data-tunnel-*). The Journeys island lazy-loads the WebGL tunnel itself.
+ */
+import Base from "../layouts/Base.astro";
+import Hero from "../components/sections/Hero.astro";
+import About from "../components/sections/About.astro";
+import Experience from "../components/sections/Experience.astro";
+import Projects from "../components/sections/Projects.astro";
+import Skills from "../components/sections/Skills.astro";
+import Journeys from "../components/sections/Journeys.astro";
+import Contact from "../components/sections/Contact.astro";
+---
+
+<Base>
+  <Hero />
+  <About />
+  <Experience />
+  <Projects />
+  <Skills />
+  <Journeys />
+  <Contact />
+</Base>

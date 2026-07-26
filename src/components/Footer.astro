@@ -1,0 +1,43 @@
+---
+/**
+ * BEAT 5+ — CREDITS · <Footer />
+ * The page's ember thread terminates in a single glow dot [data-orb-terminus].
+ * Content stays data-driven (footerNote corrected to Astro upstream).
+ */
+import { profile, contactLinks } from "../data/portfolio";
+
+const year = new Date().getFullYear();
+const github = contactLinks.find((l) => l.label === "GitHub")?.href ?? "https://github.com/Vandanp14";
+---
+
+<footer class="relative border-t border-line py-30">
+  <!-- ember terminus dot — the beam's end -->
+  <div
+    data-orb-terminus
+    aria-hidden="true"
+    class="mx-auto mb-8 h-2 w-2 rounded-full bg-ember shadow-[0_0_24px_4px_rgba(229,72,77,0.55)]"
+  >
+  </div>
+
+  <div class="w-full px-4 sm:px-8 lg:px-12">
+    <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:justify-between sm:text-left">
+      <p class="font-display text-[1.25rem] leading-none text-ink">{profile.name}</p>
+
+      <p class="text-meta text-muted">{profile.footerNote}</p>
+
+      <p class="text-meta text-muted">
+        <span class="tabular-nums">&copy; {year}</span>
+        <span aria-hidden="true" class="mx-2 text-line">/</span>
+        <a
+          href={github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-12 items-center transition-colors duration-200 hover:text-ember"
+        >
+          Source<span aria-hidden="true" class="ml-2 text-ember">&#8599;</span>
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

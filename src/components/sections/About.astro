@@ -1,0 +1,47 @@
+---
+/**
+ * BEAT 2 — THE WORK · <About />
+ * Shared editorial frame: index gutter (col-span-3) + prose column (col-span-9).
+ * The v1 sentence-heading demotes to a lede under short-label h2 "About".
+ * Hooks: data-reveal (section), data-reveal-title (h2 line-mask).
+ */
+import { profile } from "../../data/portfolio";
+---
+
+<section id="about" data-reveal aria-labelledby="about-title" class="relative py-30">
+  <div class="w-full px-4 sm:px-8 lg:px-12">
+    <div class="grid gap-x-8 gap-y-12 lg:grid-cols-12">
+      <header class="lg:col-span-3">
+        <p class="flex items-center gap-2 text-eyebrow uppercase text-muted">
+          <span class="text-ember tabular-nums">01</span>
+          <span aria-hidden="true" class="inline-block h-px w-8 bg-line"></span>
+          <span>Profile</span>
+        </p>
+        <h2 id="about-title" data-reveal-title class="mt-8 font-display text-title text-ink">
+          About
+        </h2>
+      </header>
+
+      <div class="lg:col-span-9">
+        <div class="max-w-[52rem] lg:pl-8">
+          <p class="text-lede text-ink">{profile.aboutTitle}</p>
+
+          <div class="mt-8 max-w-[46rem] space-y-4 text-body text-muted">
+            {profile.aboutParagraphs.map((para) => <p>{para}</p>)}
+          </div>
+
+          <div class="mt-8">
+            <p class="text-meta uppercase text-muted">Where I focus</p>
+            <ul class="mt-4">
+              {
+                profile.focusAreas.map((area) => (
+                  <li class="border-t border-line py-4 text-body text-ink">{area}</li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

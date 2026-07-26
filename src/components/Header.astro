@@ -1,0 +1,98 @@
+---
+/**
+ * Site header — brand mark + MENU trigger.
+ * `.site-header` is the fixed element motion-boot measures for anchor offset.
+ * The MENU button is the OverlayMenu island's toggle (JS-only; needs JS to open).
+ */
+import { profile } from "../data/portfolio";
+import { asset } from "../lib/assets";
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50">
+  <div class="flex items-center justify-between px-4 py-4 sm:px-8 lg:px-12">
+    <a
+      class="brand inline-flex min-h-11 items-center gap-2.5 font-semibold"
+      href={asset("")}
+      aria-label={`${profile.name} — home`}
+    >
+      <span class="brand__mark" aria-hidden="true">{profile.avatarInitials}</span>
+      <span class="text-[0.9375rem] tracking-[-0.01em]">{profile.name}</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      data-menu-toggle
+      data-js-only
+      aria-expanded="false"
+      aria-controls="overlay-menu"
+    >
+      <span>Menu</span>
+      <span class="menu-toggle__glyph" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    /* min-height (not font-size) lifts the tap target to the 44px floor (D3). */
+    min-height: 44px;
+    padding: 0.4375rem 0.875rem;
+    background: transparent;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: 550;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-hover) var(--ease-ui),
+      transform var(--dur-hover) var(--ease-ui);
+  }
+
+  .menu-toggle:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+
+  .menu-toggle:active {
+    transform: scale(var(--scale-press));
+    transition-duration: var(--dur-press);
+  }
+
+  .menu-toggle__glyph {
+    position: relative;
+    width: 16px;
+    height: 8px;
+  }
+
+  .menu-toggle__glyph::before,
+  .menu-toggle__glyph::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 16px;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .menu-toggle__glyph::before { top: 0; }
+  .menu-toggle__glyph::after { bottom: 0; }
+</style>

@@ -1,0 +1,125 @@
+---
+/**
+ * BEAT 1 — THE ENCOUNTER · <Hero />
+ * Display name owns the fold; the DragonFlight island renders BEHIND this markup
+ * from the reserved right two-fifths (data-dragon-slot="hero"). The SVG poster in
+ * that slot is the WebGL fallback — hidden on `html.webgl-live`.
+ *
+ * Hooks: data-hero="name|eyebrow|title|lede|cta|meta" (hero-reveal.ts owns the
+ * choreography; hero is NOT in the [data-reveal] batch — the preloader curtain
+ * covers its pre-split window). data-preloader-decode on the poster ties the
+ * ignition gate to a real hero-relevant image decode.
+ */
+import { profile } from "../../data/portfolio";
+import { asset } from "../../lib/assets";
+---
+
+<section
+  id="hero"
+  aria-labelledby="hero-name"
+  class="relative isolate flex min-h-svh items-center py-30"
+>
+  <div class="w-full px-4 sm:px-8 lg:px-12">
+    <div class="grid items-center gap-8 lg:grid-cols-5">
+      <!-- CONTENT — left three-fifths -->
+      <div class="lg:col-span-3">
+        <div class="max-w-[46rem]">
+          <p
+            data-hero="eyebrow"
+            class="flex flex-wrap items-center gap-2 text-eyebrow uppercase text-muted"
+          >
+            <span class="inline-flex items-center gap-2 text-ember">
+              <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-ember"></span>
+              Incoming
+            </span>
+            <span aria-hidden="true" class="inline-block h-px w-8 bg-line"></span>
+            <span>Software Engineering Intern · Fanatics Collectibles</span>
+          </p>
+
+          <h1
+            id="hero-name"
+            data-hero="name"
+            class="mt-8 font-display text-display text-ink"
+          >
+            {profile.name}
+          </h1>
+
+          <p data-hero="title" class="mt-8 max-w-[38rem] text-lede text-ink">
+            {profile.title}
+          </p>
+
+          <p data-hero="lede" class="mt-4 max-w-[38rem] text-body text-muted">
+            {profile.heroDescription}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              data-hero="cta"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-12 items-center justify-center rounded-full bg-ember px-8 text-body font-medium text-canvas transition-colors duration-200 hover:bg-ember-hover"
+            >
+              View résumé
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <a
+              data-hero="cta"
+              href="#contact"
+              class="inline-flex min-h-12 items-center justify-center rounded-full border border-line bg-transparent px-8 text-body font-medium text-ink transition-colors duration-200 hover:border-ember hover:text-ember"
+            >
+              Get in touch
+            </a>
+          </div>
+
+          <p
+            data-hero="meta"
+            class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-meta text-muted"
+          >
+            <span>{profile.heroLocation}</span>
+            {
+              profile.heroHighlights.map((h) => (
+                <>
+                  <span aria-hidden="true" class="text-line">/</span>
+                  <span>{h}</span>
+                </>
+              ))
+            }
+          </p>
+
+          <dl data-hero="meta" class="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+            {
+              profile.metrics.map((m) => (
+                <div class="border-t border-line pt-4">
+                  <dt class="sr-only">{m.label}</dt>
+                  <dd class="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-none tabular-nums text-ink">
+                    {m.value}
+                  </dd>
+                  <p aria-hidden="true" class="mt-2 text-meta text-muted">{m.label}</p>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+
+      <!-- DRAGON SLOT — right two-fifths; island renders behind, poster is the fallback -->
+      <div
+        data-dragon-slot="hero"
+        aria-hidden="true"
+        class="hidden min-h-[60vh] lg:col-span-2 lg:block"
+      >
+        <img
+          class="hero-poster h-full max-h-[70vh] w-full object-contain"
+          src={asset("night-fury-portfolio.svg")}
+          width="1600"
+          height="1000"
+          alt=""
+          decoding="async"
+          fetchpriority="high"
+          data-preloader-decode
+        />
+      </div>
+    </div>
+  </div>
+</section>
