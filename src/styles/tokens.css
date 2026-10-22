@@ -1,0 +1,57 @@
+/**
+ * Design tokens — one source of truth for both modes.
+ *
+ * Dark is the default canvas. `[data-theme='light']` inverts the page for the
+ * L3 engineering pages, where the light sheet is the signal that you have gone
+ * into the engine room. Nothing else uses the light set.
+ */
+
+:root {
+  /* Surfaces and ink */
+  --bg: #050506;
+  --surface-1: #0b0b0c;
+  --surface-2: #121214;
+  --text-1: #f5f5f7;
+  --text-2: #a1a1aa;
+  --text-3: #71717a;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* The one accent. Functional only — active nav, link hover, one metric. */
+  --signal: #ff4438;
+
+  /* Type */
+  --type-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --type-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-press: 140ms;
+  --dur-hover: 160ms;
+  --dur-page: 220ms;
+  --dur-reveal: 700ms;
+
+  /* Geometry */
+  --r-tile: 20px;
+  --r-plate: 16px;
+  --r-pill: 999px;
+  --max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(6rem, 12vw, 10rem);
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #ededf0;
+  --text-1: #1d1d1f;
+  --text-2: #515154;
+  --text-3: #6e6e73;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  color-scheme: light;
+}

@@ -1,335 +1,140 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-/* ==========================================================================
-   NIGHT FLIGHT — design tokens (Tailwind v4 CSS-first @theme)
-   ---------------------------------------------------------------------------
-   ONE reconciled @theme (E1 scaffold ⋈ sections/tokens.css). Decisions:
-   · Color naming follows the frozen sections contract: `ink` (plan "text"),
-     `ember`/`ember-hover` (the one accent), `eye` (dragon eyes only). The eight
-     section fragments + their Tailwind utilities depend on these names.
-   · Type roles carry the paired --text-*--{line-height,letter-spacing,
-     font-weight} modifiers so `text-title`/`text-display`/… emit the full
-     tri-value contract (Tailwind v4 font-size utility feature).
-   · Font FAMILIES use the self-hosted fontsource-variable registered names
-     ("Fraunces Variable" / "Manrope Variable") — NOT the CDN names the section
-     verify-harness used. Fraunces 550 / Manrope 550 need the variable faces.
-   · Easing scale kept in @theme (emits ease-* utilities AND :root vars the
-     dragon poster + hand-written CSS read via var()).
-   `@theme static` forces every token into :root even when a utility is unused
-   this wave, so downstream readers never hit a tree-shaken variable.
-   ========================================================================== */
-@theme static {
-  /* ---- Palette (SITE_PLAN §2 — frozen) ---- */
-  --color-canvas:      #0b0b10; /* night, hint of blue */
-  --color-surface:     #14141b;
-  --color-line:        rgba(255, 255, 255, 0.09);
-  --color-ink:         #f4f3f0; /* plan "text" */
-  --color-muted:       rgba(244, 243, 240, 0.6);
-  --color-ember:       #e5484d; /* the ONE accent */
-  --color-ember-hover: #ff6b5e;
-  --color-eye:         #57e389; /* acid green — DRAGON EYES ONLY, never UI chrome */
+/* Tailwind v4 reads its theme from this block. The values come from
+   tokens.css, so there is exactly one place to change a colour. */
+@theme {
+  --color-bg: var(--bg);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--text-1);
+  --color-muted: var(--text-2);
+  --color-faint: var(--text-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-signal: var(--signal);
 
-  /* ---- Families (self-hosted variable fonts) ---- */
-  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans:    "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--type-sans);
+  --font-mono: var(--type-mono);
 
-  /* ---- Type roles (design-brief §Type system) ---- */
-  /* display — HERO NAME ONLY. 700 is the hero's alone. */
-  --text-display: clamp(3.5rem, 13vw, 10.5rem);
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.035em;
-  --text-display--font-weight: 700;
-
-  /* title — EVERY section h2, shared 550. Sized so the longest single-word
-     label ("Experience", 10 chars) fits the col-span-3 gutter across the lg
-     range without the SplitText line-mask clipping it (D1). */
-  --text-title: clamp(2.25rem, 3.6vw, 4rem);
-  --text-title--line-height: 1.02;
-  --text-title--letter-spacing: -0.02em;
-  --text-title--font-weight: 550;
-
-  /* lede — section ledes + demoted sentence-headings */
-  --text-lede: clamp(1.25rem, 1.8vw, 1.5rem);
-  --text-lede--line-height: 1.5;
-  --text-lede--font-weight: 400;
-
-  /* eyebrow — the do-not-regress micro-system */
-  --text-eyebrow: 0.75rem; /* 12px */
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.2em;
-  --text-eyebrow--font-weight: 600;
-
-  /* meta — ALL secondary labels (one tier) */
-  --text-meta: 0.8125rem; /* 13px */
-  --text-meta--line-height: 1.35;
-  --text-meta--letter-spacing: 0.01em;
-  --text-meta--font-weight: 550;
-
-  /* body */
-  --text-body: 1.0625rem; /* 17px */
-  --text-body--line-height: 1.65;
-  --text-body--font-weight: 400;
-
-  /* ---- Easing scale (measured values, web-alive/motion-taste §1) ---- */
-  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out — workhorse reveal */
-  --ease-hero: cubic-bezier(0.22, 1, 0.36, 1); /* quint.out — headline reveals */
-  --ease-ui: cubic-bezier(0.25, 1, 0.5, 1); /* quart.out — hovers/buttons */
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1); /* studio — menus/curtains */
-  --ease-move: cubic-bezier(0.65, 0, 0.35, 1); /* cubic.inOut — on-screen A→B */
-  --ease-exit: cubic-bezier(0.5, 0, 0.75, 0); /* quart.in — dismissals */
-  --ease-accent: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot — one pop only */
+  --radius-tile: var(--r-tile);
+  --radius-plate: var(--r-plate);
+  --radius-pill: var(--r-pill);
 }
 
-/* ---- Motion durations + amplitudes + progress var (plain :root; read via
-        var() in component/motion CSS, not Tailwind utilities) ---- */
-:root {
-  --dur-press: 100ms;
-  --dur-micro: 160ms;
-  --dur-hover: 200ms;
-  --dur-popover: 200ms;
-  --dur-entrance: 600ms;
-  --dur-hero: 900ms;
-  --dur-curtain: 700ms;
-  --dur-modal: 300ms;
-  --dur-exit: 240ms;
-
-  --move-enter-y: 40px;
-  --scale-enter: 0.95;
-  --lift-hover: -4px;
-  --scale-press: 0.97;
-  --blur-enter: 8px;
-
-  --stagger-step: 25ms;
-
-  /* Written by motion-boot.ts (0..1); seeded here so consumers never read empty. */
-  --scroll-progress: 0;
-
-  /* Dragon island canvas z-index (behind content). */
-  --df-z: 0;
-}
-
-/* ==========================================================================
-   Base — quality floor. Content is visible WITHOUT JS; motion layers add
-   entrance states behind `html.has-js:not(.reduced)`, never here.
-   ========================================================================== */
 @layer base {
-  :root {
-    color-scheme: dark;
+  html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
   }
 
-  html {
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
-    scroll-behavior: smooth;
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  body {
-    margin: 0;
-    min-height: 100dvh;
-    background-color: transparent;
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.65;
-    font-weight: 400;
-  }
-
-  /* Content sits ABOVE the fixed DragonFlight canvas (z-index var(--df-z,0)). */
-  #main {
-    position: relative;
-    z-index: 1;
-    background-color: transparent;
-  }
-
-  section {
-    background-color: transparent !important;
-  }
-
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    margin: 0;
-  }
-
-  /* Fraunces optical size tracks the render size for display/title tiers. */
-  .font-display {
-    font-variation-settings: "opsz" 96;
-  }
-
   ::selection {
-    background: var(--color-ember);
-    color: var(--color-canvas);
+    background: var(--signal);
+    color: #fff;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  /* Do-not-regress: 2px ember ring, 3px offset, on every interactive. Real
-     specificity (no :where) so the ember outline-color wins the cascade (D5). */
-  a:focus-visible,
-  button:focus-visible,
-  [tabindex]:focus-visible,
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible,
-  summary:focus-visible {
-    outline: 2px solid var(--color-ember);
+  :focus-visible {
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
     border-radius: 2px;
   }
-  /* Primary CTA sits on ember — an ember ring would be ember-on-ember. Give it a
-     high-contrast ink ring instead (visible on the canvas the 3px offset exposes).
-     .bg-ember:focus-visible (0,2,0) beats the element rules above (0,1,1). */
-  .bg-ember:focus-visible {
-    outline-color: var(--color-ink);
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
-  :focus:not(:focus-visible) {
-    outline: none;
+
+  p {
+    text-wrap: pretty;
   }
 
-  /* Progressive enhancement: hide JS-only affordances until the boot script runs. */
-  html:not(.has-js) [data-js-only] {
-    display: none !important;
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
   }
 }
 
-/* ==========================================================================
-   has-js entrance contract (motion-layer README §2). The pre-animation hidden
-   states live behind `.has-js`; with no JS the class is never added, so every-
-   thing is visible. Reduced motion + no-JS converge on "just show it".
-   ========================================================================== */
-html.has-js [data-reveal]       { opacity: 0; transform: translateY(24px); }
-html.has-js [data-reveal-title] { visibility: hidden; }
-
-@media (prefers-reduced-motion: reduce) {
-  html.has-js [data-reveal]       { opacity: 1; transform: none; }
-  html.has-js [data-reveal-title] { visibility: visible; }
-}
-
-/* ==========================================================================
-   Film grain — the single garnish (CSS-only, static, feTurbulence)
-   ========================================================================== */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-}
-
-/* ==========================================================================
-   DragonFlight island — poster fallback + canvas stacking
-   The three.js canvas is created fixed/inset-0 by the module at z-index
-   var(--df-z,0). The SVG poster (hero-right art) is hidden the instant the
-   module confirms genuine WebGL init (html.webgl-live). Refused/reduced-motion
-   visitors keep the static poster and never pay for WebGL.
-   ========================================================================== */
-#dragon-stage {
-  position: fixed;
-  inset: 0;
-  z-index: var(--df-z, 0);
-  pointer-events: none;
-}
-
-.hero-poster {
-  opacity: 1;
-  transition: opacity 0.4s var(--ease-entrance, ease);
-}
-html.webgl-live .hero-poster {
-  opacity: 0;
-}
-
-/* ==========================================================================
-   Overlay menu — base only. The module owns visibility (gsap autoAlpha +
-   clip-path bloom); do NOT set clip-path here. Sibling of <main>/<footer>.
-   ========================================================================== */
-#overlay-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: var(--color-canvas);
-}
-body.overlay-open {
-  overflow: clip; /* belt-and-braces alongside Lenis stop() */
-}
-.overlay-menu__link.is-active {
-  color: var(--color-ember);
-}
-
-/* ==========================================================================
-   Preloader — Beat 0 "Ignition". Fixed full-screen gate; the module lifts it
-   (yPercent) then removes it. `data-js-only` keeps no-JS visitors from ever
-   seeing a stuck curtain (content is immediately visible without JS).
-   ========================================================================== */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: var(--color-canvas);
-  will-change: transform;
-}
-
-/* ==========================================================================
-   TunnelGallery island — the state switch is the whole trick (README).
-   The pinned climax block is [data-tunnel-gallery]; the module appends its
-   canvas into [data-tunnel-stage] and flips data-tunnel-state on success.
-   ========================================================================== */
-[data-tunnel-gallery] {
-  position: relative;
-  height: 100vh;
-  overflow: hidden;
-  background: transparent;
-}
-[data-tunnel-stage] {
-  position: absolute;
-  inset: 0;
-}
-[data-tunnel-caption] {
-  position: absolute;
-  left: clamp(20px, 5vw, 64px);
-  bottom: clamp(20px, 6vh, 56px);
-  z-index: 2;
-}
-[data-tunnel-fallback] {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-}
-[data-tunnel-state="fallback"] [data-tunnel-caption] { display: none; }
-[data-tunnel-state="live"]     [data-tunnel-fallback] { display: none; }
-
-/* ==========================================================================
-   Custom cursor — the module injects minimal defaults + `cursor:none`; this
-   only tunes the drawn dot/ring for the night palette.
-   ========================================================================== */
-.nf-cursor-ring {
-  border-color: var(--color-ember) !important;
-}
-
-/* ==========================================================================
-   Accessibility — reduced motion (non-negotiable, motion-taste §5)
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer components {
+  .u-container {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+
+  .u-section {
+    padding-block: var(--section);
+  }
+
+  .u-hairline {
+    border-top: 1px solid var(--border);
+  }
+
+  /* Long-form project prose. 68ch keeps lines readable at every size. */
+  .prose {
+    max-width: 68ch;
+  }
+
+  .prose > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin-top: 2em;
+  }
+
+  .prose h3 {
+    font-size: 1.125rem;
+    margin-top: 1.75em;
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-inline-start: 1.25em;
+    list-style: disc;
+  }
+
+  .prose ol {
+    list-style: decimal;
+  }
+
+  .prose li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+  }
+
+  .prose a {
+    color: var(--text-1);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+
+  .prose a:hover {
+    text-decoration-color: var(--signal);
   }
 }
