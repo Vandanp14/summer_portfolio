@@ -1,8 +1,5 @@
 import { test, expect } from '@playwright/test';
-
-export async function go(page: import('@playwright/test').Page, path: string) {
-  return page.goto(path.replace(/^\/+/, ''));
-}
+import { go } from './helpers';
 
 const ROUTES = ['/', '/work', '/about', '/contact', '/archive/night-fury'];
 

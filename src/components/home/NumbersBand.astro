@@ -1,0 +1,33 @@
+---
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import StatRow from '../ui/StatRow.astro';
+
+const stats = [
+  { value: '82,000', label: 'Records served on staging' },
+  { value: '37 ms', label: 'Worst-case query time' },
+  { value: '36.5%', label: 'Under-reported data recovered' },
+  { value: '380+', label: 'Automated tests across projects' },
+];
+---
+
+<section class="numbers" aria-labelledby="numbers-heading">
+  <Container>
+    <div class="numbers__head">
+      <Eyebrow as="h2" id="numbers-heading">By the numbers</Eyebrow>
+    </div>
+    <StatRow stats={stats} class="numbers__row" />
+  </Container>
+</section>
+
+<style>
+  .numbers {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+    border-block: 1px solid var(--border);
+    background: var(--surface-1);
+  }
+
+  .numbers__head {
+    margin-bottom: 2.75rem;
+  }
+</style>

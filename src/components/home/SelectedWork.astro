@@ -1,0 +1,172 @@
+---
+import { getCollection } from 'astro:content';
+import { route } from '../../lib/routes';
+import Container from '../ui/Container.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+import CoverArt from '../art/CoverArt.astro';
+
+const featured = (await getCollection('projects'))
+  .filter((entry) => entry.data.tier === 'flagship')
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 2);
+---
+
+<section class="selected u-section" aria-labelledby="selected-heading">
+  <Container>
+    <div class="selected__head">
+      <Eyebrow as="h2" class="selected__eyebrow" id="selected-heading">Selected work</Eyebrow>
+      <a class="selected__all" href={route('/work')}>All work →</a>
+    </div>
+
+    <ul class="rows">
+      {
+        featured.map((entry, i) => (
+          <li class="row">
+            <a class="row__link" href={route(`/work/${entry.id}`)}>
+              <span class="row__text">
+                <span class="row__index">{String(i + 1).padStart(2, '0')}</span>
+                <span class="row__title">{entry.data.title}</span>
+                <span class="row__claim">{entry.data.claim}</span>
+                <span class="row__stack">{entry.data.stack.slice(0, 4).join(' / ')}</span>
+                <span class="row__cta">Read the case study →</span>
+              </span>
+
+              <span class="row__art">
+                <CoverArt
+                  seed={entry.data.coverSeed}
+                  label={`${entry.data.title} cover`}
+                  class="row__cover"
+                />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .selected__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .selected__all {
+    font-size: 0.875rem;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  .selected__all:hover {
+    color: var(--text-1);
+  }
+
+  .rows {
+    list-style: none;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--border);
+  }
+
+  .row__link {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-block: 2rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .row__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .row__index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .row__title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  .row__claim {
+    margin-top: 0.75rem;
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .row__stack {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+  }
+
+  .row__cta {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-1);
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  .row__link:hover .row__cta {
+    color: var(--signal);
+  }
+
+  .row__art {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--border);
+    border-radius: var(--r-plate);
+    overflow: hidden;
+  }
+
+  .row__cover {
+    position: absolute;
+    inset: 0;
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .row__link:hover .row__cover {
+    transform: scale(1.03);
+  }
+
+  @media (min-width: 900px) {
+    .row__link {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 4rem;
+      padding-block: 3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row__cover {
+      transition: none;
+    }
+
+    .row__link:hover .row__cover {
+      transform: none;
+    }
+  }
+</style>

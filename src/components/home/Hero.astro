@@ -1,0 +1,122 @@
+---
+import { route } from '../../lib/routes';
+import { site } from '../../data/site';
+import Container from '../ui/Container.astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+---
+
+<section class="hero">
+  <Container>
+    <p class="eyebrow reveal" style="--d: 0ms">
+      Software engineer · {site.location} · Graduating Dec 2026
+    </p>
+
+    <h1 class="hero-name reveal" style="--d: 80ms">{site.name}</h1>
+
+    <p class="hero-lede reveal" style="--d: 160ms">{site.positioning}</p>
+
+    <div class="hero-actions reveal" style="--d: 240ms">
+      <ArrowLink href="/work" label="View work" />
+      <ArrowLink
+        href={site.links.resume}
+        label="Resume"
+        external
+        class="hero-actions__secondary"
+      />
+    </div>
+  </Container>
+
+  <Container>
+    <ul class="proof reveal" style="--d: 320ms">
+      {site.proof.map((item) => <li>{item}</li>)}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(4.5rem, 14vh, 9rem) 0;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .hero-name {
+    margin-top: 1.5rem;
+    font-size: clamp(3rem, 9vw, 8rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+  }
+
+  .hero-lede {
+    margin-top: 1.5rem;
+    max-width: 54ch;
+    font-size: clamp(1.125rem, 1.9vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--text-2);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .hero-actions__secondary {
+    color: var(--text-2);
+  }
+
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin-top: clamp(3rem, 10vh, 6rem);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  @media (min-width: 640px) {
+    .proof {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* One entrance, no scroll choreography: the landing's job is to be read. */
+  .reveal {
+    animation: rise var(--dur-reveal) var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      animation: none;
+    }
+  }
+</style>

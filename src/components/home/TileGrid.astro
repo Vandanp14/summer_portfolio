@@ -1,0 +1,128 @@
+---
+import { route } from '../../lib/routes';
+import Container from '../ui/Container.astro';
+
+const tiles = [
+  { index: '01', label: 'Work', meta: 'Four systems', href: '/work' },
+  { index: '02', label: 'Experience', meta: 'Five roles', href: '/about' },
+  { index: '03', label: 'About', meta: 'How I work', href: '/about' },
+  { index: '04', label: 'Contact', meta: 'Open to offers', href: '/contact' },
+];
+---
+
+<section class="tiles-wrap" aria-label="Sections">
+  <Container>
+    <div class="tiles">
+      {
+        tiles.map((tile) => (
+          <a class="tile" data-tile href={route(tile.href)}>
+            <span class="tile__index">{tile.index}</span>
+            <span class="tile__bottom">
+              <span class="tile__label">{tile.label}</span>
+              <span class="tile__meta">{tile.meta}</span>
+            </span>
+            <span class="tile__arrow" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </div>
+  </Container>
+</section>
+
+<style>
+  .tiles-wrap {
+    margin-top: clamp(3rem, 8vw, 5rem);
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--r-tile);
+    overflow: hidden;
+  }
+
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    min-height: 180px;
+    padding: 1.5rem;
+    background: var(--bg);
+    color: var(--text-1);
+    text-decoration: none;
+    transition: background var(--dur-hover) var(--ease-out);
+  }
+
+  .tile:hover {
+    background: var(--surface-2);
+  }
+
+  .tile__index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .tile__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tile__label {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .tile__meta {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  .tile__arrow {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: var(--text-3);
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      color var(--dur-hover) var(--ease-out);
+  }
+
+  .tile:hover .tile__arrow {
+    transform: translateX(4px);
+    color: var(--signal);
+  }
+
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tile {
+      min-height: 220px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile__arrow {
+      transition: color var(--dur-hover) linear;
+    }
+
+    .tile:hover .tile__arrow {
+      transform: none;
+    }
+  }
+</style>

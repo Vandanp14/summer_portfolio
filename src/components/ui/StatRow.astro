@@ -15,8 +15,8 @@ const { stats, class: className = '' } = Astro.props;
   {
     stats.map((stat) => (
       <div class="stat" data-stat>
-        <dd class="stat__value">{stat.value}</dd>
         <dt class="stat__label">{stat.label}</dt>
+        <dd class="stat__value">{stat.value}</dd>
       </div>
     ))
   }

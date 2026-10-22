@@ -45,6 +45,7 @@ export interface Project {
   impact: string;
   repoUrl: string;
   visual: string;
+  image?: string;
   featured: boolean;
 }
 
@@ -72,7 +73,7 @@ export interface Journey {
 
 export const profile: Profile = {
   name: 'Vandan Patel',
-  avatar: null,
+  avatar: 'images/avatar.png',
   avatarInitials: 'VP',
   title:
     'Computer science student building clean, useful software with a thoughtful engineering mindset.',
@@ -171,6 +172,7 @@ export const projects: Project[] = [
     impact: 'Live transit tooling for 7,000+ students',
     repoUrl: 'https://github.com/Vandanp14/Centro-Bus-Predictor',
     visual: 'T',
+    image: 'images/projects/transit-tracker.png',
     featured: true,
   },
   {
@@ -181,6 +183,7 @@ export const projects: Project[] = [
     impact: 'Systems project centered on throughput and reliability',
     repoUrl: 'https://github.com/Vandanp14/Multi-Threaded-Web-Server',
     visual: 'W',
+    image: 'images/projects/http-server.png',
     featured: true,
   },
   {
@@ -191,6 +194,7 @@ export const projects: Project[] = [
     impact: 'Reduced grading time from 3 hours to 15 minutes',
     repoUrl: 'https://github.com/Vandanp14/05-python-project-Vandanp14',
     visual: 'G',
+    image: 'images/projects/grading-automation.png',
     featured: true,
   },
   {
@@ -201,6 +205,7 @@ export const projects: Project[] = [
     impact: 'Collected 250+ job postings per day',
     repoUrl: 'https://github.com/Vandanp14/Freeport-Job-Scraper',
     visual: 'J',
+    image: 'images/projects/job-aggregator.png',
     featured: true,
   },
 ];

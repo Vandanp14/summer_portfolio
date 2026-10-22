@@ -39,6 +39,20 @@ const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
     <meta name="description" content={description} />
     <meta name="theme-color" content={themeColor} />
     <link rel="icon" type="image/svg+xml" href={route('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={route('/apple-touch-icon.png')} />
+
+    <!-- Open Graph / Social Media Sharing -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={route('/images/og-image.png')} />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={route('/images/og-image.png')} />
+
     <script is:inline>
       document.documentElement.classList.add('has-js');
     </script>
