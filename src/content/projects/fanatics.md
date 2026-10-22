@@ -24,6 +24,8 @@ metrics:
   - value: '86'
     label: Passing tool tests
 coverSeed: 11
+image: images/projects/fanatics.png
+imageAlt: Mockup of the Fanatics Product Builder API dashboard — worst-case query latency, staging records processed, and the Bedrock copilot flow beside the platform architecture.
 summary: Designed and shipped the API and AI assistant layer that let internal teams query product configuration in plain English.
 ---
 

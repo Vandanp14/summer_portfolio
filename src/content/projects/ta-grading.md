@@ -10,6 +10,8 @@ stack: [Python, Regex, HTML, Bash, Mutt]
 metrics: []
 repoUrl: https://github.com/Vandanp14/05-python-project-Vandanp14
 coverSeed: 13
+image: images/projects/grading-automation.png
+imageAlt: Mockup of the TA grading automation — rubric checks running across submissions with a summary of flagged items.
 summary: A grading and reporting pipeline for high-volume course assessments, built from modular object-oriented Python.
 ---
 

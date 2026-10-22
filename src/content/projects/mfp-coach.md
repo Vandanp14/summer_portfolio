@@ -24,6 +24,8 @@ metrics:
   - value: '24'
     label: Health metrics normalized
 coverSeed: 23
+image: images/projects/mfp-coach.png
+imageAlt: Mockup of the MFP Coach dashboard — the Apple Health ingestion pipeline, a readiness score of 88, and a 2,680 kcal adaptive TDEE beside the normalized schema.
 summary: A self-hosted analytics pipeline and coaching layer over personal Apple Watch, nutrition, sleep, and workout data.
 ---
 

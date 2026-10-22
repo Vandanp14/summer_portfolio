@@ -1,21 +1,26 @@
 ---
 /**
- * Generated cover art — one per project, derived from its seed.
+ * Project art. Two sources, one shape:
  *
- * There are no product screenshots in this project and there never will be for
- * internal work, so covers are abstract by construction: a grid and a set of
- * concentric rings whose hue, count, and density come from `coverParams(seed)`.
- * Nothing here can be mistaken for a capture, and nothing loads from the network.
+ * - a designed mockup image in `public/images/projects/`, when the project has one
+ * - otherwise generated cover art from `coverParams(seed)`
+ *
+ * The mockups are illustrations, not captures of production software. Their alt
+ * text says so, and the detail page prints a caption saying so. Nothing here can
+ * be mistaken for a screenshot.
  */
 import { coverParams } from '../../lib/cover';
+import { asset } from '../../lib/assets';
 
 interface Props {
   seed: number;
   label: string;
+  src?: string;
+  alt?: string;
   class?: string;
 }
 
-const { seed, label, class: className = '' } = Astro.props;
+const { seed, label, src, alt, class: className = '' } = Astro.props;
 const { hue, rings, cols } = coverParams(seed);
 
 const W = 640;
@@ -32,81 +37,93 @@ const ringList = Array.from({ length: rings }, (_, i) => {
 const colList = Array.from({ length: cols + 1 }, (_, i) => (i * W) / cols);
 ---
 
-<svg
-  class:list={['cover', className]}
-  viewBox={`0 0 ${W} ${H}`}
-  role="img"
-  aria-label={label}
-  data-cover={seed}
-  preserveAspectRatio="xMidYMid slice"
->
-  <defs>
-    <radialGradient id={`glow-${seed}`} cx="72%" cy="82%" r="70%">
-      <stop offset="0%" stop-color={`oklch(0.72 0.13 ${hue})`} stop-opacity="0.20"></stop>
-      <stop offset="100%" stop-color={`oklch(0.72 0.13 ${hue})`} stop-opacity="0"></stop>
-    </radialGradient>
-    <clipPath id={`clip-${seed}`}>
-      <rect width={W} height={H}></rect>
-    </clipPath>
-  </defs>
+{
+  src ? (
+    <div class:list={['cover', 'cover--image', className]}>
+      <img
+        src={asset(src)}
+        alt={alt ?? label}
+        data-project-image
+        width="1280"
+        height="800"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  ) : (
+    <svg
+      class:list={['cover', className]}
+      viewBox={`0 0 ${W} ${H}`}
+      role="img"
+      aria-label={label}
+      data-cover={seed}
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <radialGradient id={`glow-${seed}`} cx="72%" cy="82%" r="70%">
+          <stop offset="0%" stop-color={`oklch(0.72 0.13 ${hue})`} stop-opacity="0.2" />
+          <stop offset="100%" stop-color={`oklch(0.72 0.13 ${hue})`} stop-opacity="0" />
+        </radialGradient>
+        <clipPath id={`clip-${seed}`}>
+          <rect width={W} height={H} />
+        </clipPath>
+      </defs>
 
-  <g clip-path={`url(#clip-${seed})`}>
-    <rect width={W} height={H} fill="var(--surface-1)"></rect>
-    <rect width={W} height={H} fill={`url(#glow-${seed})`}></rect>
+      <g clip-path={`url(#clip-${seed})`}>
+        <rect width={W} height={H} fill="var(--surface-1)" />
+        <rect width={W} height={H} fill={`url(#glow-${seed})`} />
 
-    {
-      colList.map((x) => (
+        {colList.map((x) => (
+          <line
+            x1={x}
+            y1="0"
+            x2={x}
+            y2={H}
+            stroke="var(--border)"
+            stroke-width="1"
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
+
         <line
-          x1={x}
-          y1="0"
-          x2={x}
-          y2={H}
-          stroke="var(--border)"
+          x1="0"
+          y1={H - 56}
+          x2={W}
+          y2={H - 56}
+          stroke="var(--border-strong)"
           stroke-width="1"
           vector-effect="non-scaling-stroke"
         />
-      ))
-    }
 
-    <line
-      x1="0"
-      y1={H - 56}
-      x2={W}
-      y2={H - 56}
-      stroke="var(--border-strong)"
-      stroke-width="1"
-      vector-effect="non-scaling-stroke"
-    ></line>
+        {ringList.map((ring) => (
+          <circle
+            cx={cx}
+            cy={cy}
+            r={ring.r}
+            fill="none"
+            stroke={`oklch(0.74 0.12 ${hue})`}
+            stroke-opacity={ring.opacity}
+            stroke-width="1.25"
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
 
-    {
-      ringList.map((ring) => (
-        <circle
-          cx={cx}
-          cy={cy}
-          r={ring.r}
-          fill="none"
-          stroke={`oklch(0.74 0.12 ${hue})`}
-          stroke-opacity={ring.opacity}
-          stroke-width="1.25"
-          vector-effect="non-scaling-stroke"
-        />
-      ))
-    }
+        <circle cx={cx} cy={cy} r="3" fill={`oklch(0.8 0.14 ${hue})`} />
 
-    <circle cx={cx} cy={cy} r="3" fill={`oklch(0.8 0.14 ${hue})`}></circle>
-
-    <text
-      x="24"
-      y={H - 24}
-      fill="var(--text-3)"
-      font-family="var(--font-mono)"
-      font-size="11"
-      letter-spacing="0.12em"
-    >
-      {String(seed).padStart(3, '0')}
-    </text>
-  </g>
-</svg>
+        <text
+          x="24"
+          y={H - 24}
+          fill="var(--text-3)"
+          font-family="var(--font-mono)"
+          font-size="11"
+          letter-spacing="0.12em"
+        >
+          {String(seed).padStart(3, '0')}
+        </text>
+      </g>
+    </svg>
+  )
+}
 
 <style>
   .cover {
@@ -114,5 +131,13 @@ const colList = Array.from({ length: cols + 1 }, (_, i) => (i * W) / cols);
     width: 100%;
     height: 100%;
     background: var(--surface-1);
+  }
+
+  .cover--image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
   }
 </style>

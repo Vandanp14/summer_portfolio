@@ -40,9 +40,22 @@ const isFlagship = data.tier === 'flagship';
       <p class="study-summary">{data.summary}</p>
     </header>
 
-    <div class="study-art">
-      <CoverArt seed={data.coverSeed} label={`${data.title} — generated cover`} />
-    </div>
+    <figure class="study-art">
+      <CoverArt
+        seed={data.coverSeed}
+        label={`${data.title} — generated cover`}
+        src={data.image}
+        alt={data.imageAlt}
+      />
+      {
+        data.image && (
+          <figcaption class="study-art__caption">
+            Mockup. A designed recreation of the interface, not a screenshot of
+            production software.
+          </figcaption>
+        )
+      }
+    </figure>
 
     {
       data.metrics.length > 0 && (
@@ -169,10 +182,23 @@ const isFlagship = data.tier === 'flagship';
   }
 
   .study-art {
-    aspect-ratio: 21 / 9;
+    margin: 0;
+  }
+
+  .study-art :global(.cover) {
+    aspect-ratio: 16 / 10;
     border: 1px solid var(--border);
     border-radius: var(--r-tile);
     overflow: hidden;
+  }
+
+  .study-art__caption {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
   }
 
   .study-stats {

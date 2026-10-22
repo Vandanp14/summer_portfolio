@@ -10,6 +10,8 @@ stack: [React, Flask, MySQL, REST APIs, CI/CD]
 metrics: []
 repoUrl: https://github.com/Vandanp14/Centro-Bus-Predictor
 coverSeed: 7
+image: images/projects/transit-tracker.png
+imageAlt: Mockup of the Centro Transit tracker — three campus routes with live arrival minutes beside a GPS map showing vehicle 4102 on route 11.
 summary: A full-stack transit application integrating live Centro data, led across a four-person Agile team.
 ---
 

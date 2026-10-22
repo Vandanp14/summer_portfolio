@@ -35,6 +35,8 @@ const featured = (await getCollection('projects'))
                 <CoverArt
                   seed={entry.data.coverSeed}
                   label={`${entry.data.title} cover`}
+                  src={entry.data.image}
+                  alt={entry.data.imageAlt}
                   class="row__cover"
                 />
               </span>

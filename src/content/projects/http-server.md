@@ -10,6 +10,8 @@ stack: [C++17, POSIX, TCP sockets, Concurrency]
 metrics: []
 repoUrl: https://github.com/Vandanp14/Multi-Threaded-Web-Server
 coverSeed: 19
+image: images/projects/http-server.png
+imageAlt: Mockup of the C++ server telemetry — 14,850 requests per second at 0.34 ms p95, four worker states, and the request log below.
 summary: A concurrent HTTP server built from scratch on POSIX APIs, with a worker pool and a thread-safe task queue.
 ---
 

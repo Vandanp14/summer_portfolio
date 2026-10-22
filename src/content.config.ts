@@ -17,6 +17,10 @@ const projects = defineCollection({
     repoUrl: z.string().url().optional(),
     liveUrl: z.string().url().optional(),
     coverSeed: z.number().int().min(0).max(999),
+    /** Path under `public/` to a designed mockup. Falls back to generated cover art. */
+    image: z.string().optional(),
+    /** Required with `image`. Must describe it as a mockup, never a screenshot. */
+    imageAlt: z.string().optional(),
     summary: z.string(),
   }),
 });

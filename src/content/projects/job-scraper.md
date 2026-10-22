@@ -10,6 +10,8 @@ stack: [Python, Selenium, BeautifulSoup, SQL]
 metrics: []
 repoUrl: https://github.com/Vandanp14/Freeport-Job-Scraper
 coverSeed: 29
+image: images/projects/job-aggregator.png
+imageAlt: Mockup of the job aggregator pipeline — scraped postings moving through normalization into a deduplicated SQL store.
 summary: An automated collection pipeline that scrapes, filters, structures, and exports job postings for analysis.
 ---
 

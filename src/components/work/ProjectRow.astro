@@ -27,7 +27,12 @@ const { project, index } = Astro.props;
   aria-label={`${project.data.title} — ${project.data.claim}`}
 >
   <span class="row__art" aria-hidden="true">
-    <CoverArt seed={project.data.coverSeed} label="" />
+    <CoverArt
+      seed={project.data.coverSeed}
+      label={`${project.data.title} cover`}
+      src={project.data.image}
+      alt={project.data.imageAlt}
+    />
   </span>
 
   <span class="row__index">{String(index).padStart(2, '0')}</span>
@@ -134,7 +139,7 @@ const { project, index } = Astro.props;
 
   @media (hover: hover) {
     .row:hover .row__art {
-      opacity: 0.14;
+      opacity: 0.22;
       transform: scale(1);
     }
 

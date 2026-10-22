@@ -9,14 +9,15 @@ test('landing leads with the positioning line and four doors', async ({ page }) 
   await expect(page.getByRole('link', { name: /all work/i })).toBeVisible();
 });
 
-test('landing shows generated covers for selected work', async ({ page }) => {
+test('landing leads with the two flagship mockups', async ({ page }) => {
   await go(page, '/');
 
-  const covers = page.locator('[data-cover]');
-  await expect(covers).toHaveCount(2);
+  const images = page.locator('img[data-project-image]');
+  await expect(images).toHaveCount(2);
 
-  const seeds = await covers.evaluateAll((els) => els.map((el) => el.getAttribute('data-cover')));
-  expect(seeds).toEqual(['11', '23']);
+  const srcs = await images.evaluateAll((els) => els.map((el) => el.getAttribute('src') ?? ''));
+  expect(srcs[0]).toContain('/images/projects/fanatics.png');
+  expect(srcs[1]).toContain('/images/projects/mfp-coach.png');
 });
 
 test('landing keeps all content visible under reduced motion', async ({ browser }) => {
