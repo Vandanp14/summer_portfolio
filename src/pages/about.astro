@@ -1,0 +1,283 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import ArrowLink from '../components/ui/ArrowLink.astro';
+import { site } from '../data/site';
+
+const roles = (await getCollection('roles')).sort((a, b) => a.data.order - b.data.order);
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** `2026-08` → `Aug 2026`. Undated ends stay as written. */
+function label(value: string): string {
+  const [year, month] = value.split('-');
+  const name = MONTHS[Number(month) - 1];
+  return name ? `${name} ${year}` : value;
+}
+
+const principles = [
+  {
+    title: 'Read the constraint before the requirement',
+    body: 'The most useful decision in any of my projects was usually a restriction — a repository that cannot write, an import that fails loudly, a split that allocates remainders deterministically. Constraints that live in code survive; constraints that live in a document do not.',
+  },
+  {
+    title: 'Test the thing that could fail quietly',
+    body: 'The 2048 seed that repeats tomorrow, the cent that goes missing across a summer of group expenses, the duplicate health record nobody notices for a month. Those are the bugs worth writing tests for first.',
+  },
+  {
+    title: 'Ship, then explain it in numbers',
+    body: 'Three hours to fifteen minutes. 36.5% of data recovered. 82,000 records at 37 ms. If I cannot put a number next to a claim, the claim is not finished yet.',
+  },
+];
+---
+
+<Base
+  title="About — Vandan Patel"
+  description="Vandan Patel is a computer science student at SUNY Oswego, graduating December 2026, with internship experience across product engineering, internal platforms, and data."
+>
+  <Container>
+    <header class="page-head">
+      <Eyebrow>About</Eyebrow>
+      <h1>How I work</h1>
+      <p class="page-lede">
+        Computer science at SUNY Oswego, graduating December 2026. Five internships
+        across product engineering, internal platforms, and institutional data — and a
+        habit of building the tool I needed instead of paying for it.
+      </p>
+    </header>
+
+    <div class="about-body">
+      <div class="statement">
+        <p>
+          I started in operational software: dashboards for facilities staff who needed
+          to see a work order before it became a phone call. That job taught me the
+          thing I still optimize for — software is judged by whether someone's day got
+          shorter, not by whether the architecture diagram is impressive.
+        </p>
+        <p>
+          Since then I have worked across the stack in a way that is less about
+          collecting languages and more about following a problem to where it actually
+          lives. At Fanatics that meant Elixir, AWS, and a compile-time guarantee that
+          the new API could not write. At Institutional Research it meant SQL, Tableau,
+          and the unglamorous work of agreeing on what a number means before reporting
+          it.
+        </p>
+        <p>
+          I care most about the boundary where a system makes a promise. Read-only,
+          idempotent, deterministic, fail-closed. Those words are cheap in a design doc
+          and expensive to guarantee in code, which is exactly why I like putting them
+          there.
+        </p>
+      </div>
+
+      <section class="principles" aria-labelledby="principles-heading">
+        <Eyebrow as="h2" id="principles-heading">Three things I believe</Eyebrow>
+        <ol class="principle-list">
+          {
+            principles.map((item, i) => (
+              <li>
+                <span class="principle-index">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span class="principle-title">{item.title}</span>
+                  <span class="principle-body">{item.body}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+
+    <section class="roles" aria-labelledby="roles-heading">
+      <div class="roles-head">
+        <Eyebrow as="h2" id="roles-heading">Experience</Eyebrow>
+        <p class="roles-note">Most recent first.</p>
+      </div>
+
+      <ol class="role-list">
+        {
+          roles.map((role) => (
+            <li class="role" data-role>
+              <div class="role__when">
+                <span>{label(role.data.start)}</span>
+                <span aria-hidden="true">—</span>
+                <span>{label(role.data.end)}</span>
+              </div>
+              <div class="role__what">
+                <h3>
+                  <span data-org>{role.data.org}</span>
+                </h3>
+                <p class="role__title">{role.data.title} · {role.data.location}</p>
+                <p class="role__summary">{role.data.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="page-foot">
+      <ArrowLink href="/work" label="See the work" />
+      <ArrowLink href={`mailto:${site.email}`} label="Email me" external />
+    </div>
+  </Container>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(3.5rem, 9vh, 7rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .page-lede {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .about-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .statement p {
+    max-width: 62ch;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+
+  .statement p:first-child {
+    color: var(--text-1);
+  }
+
+  .statement p + p {
+    margin-top: 1.25em;
+  }
+
+  .principle-list {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.5rem;
+    list-style: none;
+  }
+
+  .principle-list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .principle-index {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--text-3);
+    padding-top: 0.35rem;
+  }
+
+  .principle-title {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-1);
+  }
+
+  .principle-body {
+    display: block;
+    margin-top: 0.375rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .roles {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .roles-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roles-note {
+    font-size: 0.8125rem;
+    color: var(--text-3);
+  }
+
+  .role-list {
+    list-style: none;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role__when {
+    display: flex;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .role h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+  }
+
+  .role__title {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--text-2);
+  }
+
+  .role__summary {
+    margin-top: 0.625rem;
+    max-width: 62ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-block: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 900px) {
+    .about-body {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .role {
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+</style>

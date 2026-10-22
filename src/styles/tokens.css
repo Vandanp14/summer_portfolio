@@ -13,7 +13,9 @@
   --surface-2: #121214;
   --text-1: #f5f5f7;
   --text-2: #a1a1aa;
-  --text-3: #71717a;
+  /* 5.5:1 on --bg. The previous #71717a measured 4.19:1 and failed AA for the
+     11px mono labels that use it. Tertiary still reads as tertiary. */
+  --text-3: #85858e;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
 

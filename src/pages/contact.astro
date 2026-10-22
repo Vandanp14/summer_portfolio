@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import Container from '../components/ui/Container.astro';
+import Eyebrow from '../components/ui/Eyebrow.astro';
+import { site } from '../data/site';
+
+const channels = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, external: true },
+  { label: 'GitHub', value: 'github.com/Vandanp14', href: site.links.github, external: true },
+  {
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/vpatel1410',
+    href: site.links.linkedin,
+    external: true,
+  },
+  { label: 'Resume', value: 'One page, PDF', href: site.links.resume, external: true },
+];
+---
+
+<Base
+  title="Contact — Vandan Patel"
+  description="Get in touch with Vandan Patel about software engineering roles starting in 2027."
+>
+  <Container>
+    <header class="page-head">
+      <Eyebrow>Contact</Eyebrow>
+      <h1>Let's talk.</h1>
+      <p class="page-lede">
+        I am looking for software engineering roles starting in 2027, after I
+        graduate in December. If you are hiring, or you want to argue about
+        read-only guarantees, my inbox is open.
+      </p>
+    </header>
+
+    <ul class="channels">
+      {
+        channels.map((channel) => (
+          <li>
+            <a
+              class="channel"
+              href={channel.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="channel__label">{channel.label}</span>
+              <span class="channel__value">{channel.value}</span>
+              <span class="channel__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="copy-block">
+      <p class="copy-block__label">Prefer to paste it?</p>
+      <button class="copy" type="button" data-copy={site.email}>
+        <span class="copy__text">{site.email}</span>
+        <span class="copy__action" aria-hidden="true">Copy</span>
+      </button>
+      <p class="copy-block__status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="page-foot">
+      <p class="page-foot__note">
+        Based in {site.location}. Open to relocation across the US. Usually replies
+        within a day.
+      </p>
+    </div>
+  </Container>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-copy]');
+
+  for (const button of buttons) {
+    const status = button.parentElement?.querySelector<HTMLElement>('[role="status"]');
+    const action = button.querySelector<HTMLElement>('.copy__action');
+
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy ?? '';
+
+      try {
+        await navigator.clipboard.writeText(value);
+        if (action) action.textContent = 'Copied';
+        if (status) status.textContent = 'Email address copied to clipboard.';
+      } catch {
+        if (status) status.textContent = `Could not copy. The address is ${value}.`;
+      }
+
+      window.setTimeout(() => {
+        if (action) action.textContent = 'Copy';
+      }, 2000);
+    });
+  }
+</script>
+
+<style>
+  .page-head {
+    padding-block: clamp(3.5rem, 9vh, 7rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+  }
+
+  .page-lede {
+    margin-top: 1.25rem;
+    max-width: 52ch;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .channels {
+    list-style: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .channels li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .channel {
+    display: grid;
+    grid-template-columns: minmax(0, 8rem) minmax(0, 1fr) 1.5rem;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background var(--dur-hover) var(--ease-out);
+  }
+
+  .channel__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .channel__value {
+    font-size: clamp(1.0625rem, 2.4vw, 1.5rem);
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+    overflow-wrap: anywhere;
+  }
+
+  .channel__arrow {
+    justify-self: end;
+    color: var(--text-3);
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      color var(--dur-hover) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .channel:hover .channel__arrow {
+      transform: translate(3px, -3px);
+      color: var(--signal);
+    }
+  }
+
+  .copy-block {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .copy-block__label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .copy {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--text-1);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-hover) var(--ease-out),
+      background var(--dur-hover) var(--ease-out);
+  }
+
+  .copy:hover {
+    border-color: var(--text-3);
+    background: var(--surface-1);
+  }
+
+  .copy__action {
+    color: var(--text-3);
+  }
+
+  .copy-block__status {
+    margin-top: 0.625rem;
+    min-height: 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--text-2);
+  }
+
+  .page-foot {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-block: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .page-foot__note {
+    max-width: 52ch;
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 520px) {
+    .channel {
+      grid-template-columns: minmax(0, 1fr) 1.25rem;
+      grid-template-areas:
+        'label arrow'
+        'value value';
+      gap: 0.375rem 1rem;
+    }
+
+    .channel__label {
+      grid-area: label;
+    }
+
+    .channel__value {
+      grid-area: value;
+    }
+
+    .channel__arrow {
+      grid-area: arrow;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .channel__arrow {
+      transition: color var(--dur-hover) linear;
+    }
+
+    .channel:hover .channel__arrow {
+      transform: none;
+    }
+  }
+</style>
