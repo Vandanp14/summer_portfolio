@@ -239,17 +239,17 @@ const layerBg = (i: number) => `background-image:url(${frames[i].src})`;
         let lastFrame: ImageBitmap | null = null;
 
         function resize() {
-          cw = canvas.clientWidth; ch = canvas.clientHeight;
-          canvas.width = Math.round(cw * DPR); canvas.height = Math.round(ch * DPR);
+          cw = canvas!.clientWidth; ch = canvas!.clientHeight;
+          canvas!.width = Math.round(cw * DPR); canvas!.height = Math.round(ch * DPR);
           if (framesArr.length) drawFrame(framesArr[Math.round(current)]);
         }
 
         function drawFrame(bmp: ImageBitmap | undefined) {
           if (!bmp) return;
           const s = Math.max(cw / W, ch / H);
-          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-          ctx.fillStyle = "#050506"; ctx.fillRect(0, 0, cw, ch);
-          ctx.drawImage(bmp, (cw - W * s) / 2, (ch - H * s) / 2, W * s, H * s);
+          ctx!.setTransform(DPR, 0, 0, DPR, 0, 0);
+          ctx!.fillStyle = "#050506"; ctx!.fillRect(0, 0, cw, ch);
+          ctx!.drawImage(bmp, (cw - W * s) / 2, (ch - H * s) / 2, W * s, H * s);
         }
 
         resize();
