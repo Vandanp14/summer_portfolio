@@ -1,229 +1,56 @@
 ---
 /**
- * Base layout — the site shell for every route.
- * Self-hosts the two variable fonts (weight axis only, latin subset via the
- * font's own unicode-range; font-display: swap ships from fontsource), wires
- * global tokens, the film-grain garnish, header + footer, the fixed
- * DragonFlight canvas, the ignition preloader, the full-screen overlay menu,
- * and a tiny inline boot script that flips <html> to `has-js` before paint.
- * The deferred module `<script>` at the end owns the motion boot sequence.
+ * Base layout — the shell every route shares.
+ *
+ * Deliberately thin: fonts, tokens, a skip link, the header and footer. No
+ * preloader, no overlay menu, no fixed canvas. Routes that animate load their
+ * own motion; the archive route owns the dragon.
  */
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/geist-mono/wght.css";
 import "../styles/global.css";
 
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { asset } from "../lib/assets";
-import { profile, contactLinks } from "../data/portfolio";
+import SiteHeader from "../components/nav/SiteHeader.astro";
+import SiteFooter from "../components/nav/SiteFooter.astro";
+import { route } from "../lib/routes";
 
 interface Props {
   title?: string;
   description?: string;
-  hideShowcaseNav?: boolean;
+  theme?: 'dark' | 'light';
 }
 
 const {
-  title = "Vandan Patel — Software Engineer",
-  description = "Vandan Patel — computer science student and incoming software engineering intern building clean, useful software.",
+  title = 'Vandan Patel — Software Engineer',
+  description = 'Vandan Patel is a software engineer building production systems across React, Elixir, Python, and AWS.',
+  theme = 'dark',
 } = Astro.props;
 
-// Overlay-menu index — mirrors the sections' 01–07 eyebrow system.
-interface NavItem {
-  href: string;
-  num: string;
-  label: string;
-  external?: boolean;
-}
-const navItems: NavItem[] = [
-  { href: "#about", num: "01", label: "About" },
-  { href: "#experience", num: "02", label: "Experience" },
-  { href: "#flight-sequence", num: "03", label: "Flight Sequence" },
-  { href: "#projects", num: "04", label: "Projects" },
-  { href: "#skills", num: "05", label: "Skills" },
-  { href: "#journeys", num: "06", label: "Journeys" },
-  { href: "#contact", num: "07", label: "Contact" },
-  { href: asset("night-fury"), num: "★", label: "Showcase", external: true },
-];
-
-const externalLinks = contactLinks.filter((link) => link.external);
+const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B0B10" />
-    <meta name="color-scheme" content="dark" />
-
-    <link rel="icon" type="image/svg+xml" href={asset("night-fury-portfolio.svg")} />
-
-    <!-- Progressive enhancement: mark JS availability before first paint. -->
+    <meta name="theme-color" content={themeColor} />
+    <link rel="icon" type="image/svg+xml" href={route('/favicon.svg')} />
     <script is:inline>
-      document.documentElement.classList.remove("no-js");
-      document.documentElement.classList.add("has-js");
+      document.documentElement.classList.add('has-js');
     </script>
   </head>
 
   <body>
-    <div class="grain" aria-hidden="true"></div>
-
-    <!-- DragonFlight island — the three.js canvas mounts here (fixed, behind
-         content at z-index var(--df-z,0)). The hero SVG poster is the fallback;
-         it hides on `html.webgl-live` once genuine WebGL init succeeds. -->
-    <div id="dragon-stage" aria-hidden="true"></div>
-
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <Header />
-
+    <SiteHeader />
     <main id="main">
       <slot />
     </main>
-
-    <Footer />
-
-    <!-- Overlay menu — SIBLING of <main>/<footer> so their `inert` (set while the
-         menu is open) never reaches it. Base visibility (fixed/inset-0/z-150/bg)
-         lives in global.css; overlay-menu.ts owns the clip-path bloom + item
-         stagger + the full a11y contract. `data-js-only` keeps no-JS visitors
-         from ever seeing a full-screen panel over the content. -->
-    <nav id="overlay-menu" data-js-only aria-label="Site navigation" class="text-ink">
-      <div class="flex min-h-svh flex-col justify-between px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
-        <p class="flex items-center gap-2 text-eyebrow uppercase text-muted">
-          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-ember"></span>
-          Night Flight — Index
-        </p>
-
-        <ul class="my-12 flex flex-col gap-1">
-          {
-            navItems.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  class="overlay-menu__link group flex items-baseline gap-4 py-1 font-display text-[clamp(2.25rem,8vw,5rem)] leading-[1.05] tracking-[-0.02em] text-ink transition-colors duration-200 hover:text-ember"
-                >
-                  <span
-                    aria-hidden="true"
-                    class="text-meta tabular-nums text-muted transition-colors duration-200 group-hover:text-ember"
-                  >
-                    {item.num}
-                  </span>
-                  <span class="transition-transform duration-200 group-hover:translate-x-2">
-                    {item.label}
-                    {item.external ? <span aria-hidden="true" class="ml-2 text-ember text-[0.4em] align-super">&#8599;</span> : null}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-
-        <div class="flex flex-col gap-4 border-t border-line pt-8 text-meta text-muted sm:flex-row sm:items-center sm:justify-between">
-          <a
-            href={`mailto:${profile.email}`}
-            class="inline-flex min-h-12 items-center transition-colors duration-200 hover:text-ember"
-          >
-            {profile.email}
-          </a>
-          <ul class="flex flex-wrap items-center gap-x-8 gap-y-2">
-            {
-              externalLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex min-h-12 items-center transition-colors duration-200 hover:text-ember"
-                  >
-                    {link.label}
-                    <span aria-hidden="true" class="ml-2 text-ember">
-                      &#8599;
-                    </span>
-                    <span class="sr-only">(opens in a new tab)</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Preloader — Beat 0 "Ignition". Full-screen gate; preloader.ts runs the
-         0→100 counter, lifts the curtain, then removes itself. `data-js-only`
-         guarantees no-JS visitors never see a stuck curtain. -->
-    <div class="preloader" data-js-only aria-hidden="true">
-      <div class="px-4 text-center">
-        <p class="text-eyebrow uppercase tracking-[0.2em] text-muted">
-          <span class="text-ember">Night</span> Flight
-        </p>
-        <p class="mt-4 font-display text-[clamp(3.5rem,12vw,8rem)] leading-none tabular-nums text-ink">
-          <span data-preloader-count>0</span><span class="text-ember">%</span>
-        </p>
-      </div>
-    </div>
-
-    <!-- Motion boot — one processed module. Order is load-bearing (motion README
-         §1): Lenis/GSAP first so the menu's scroll-lock and the dragon's
-         --scroll-progress reader exist; the hero waits on the preloader curtain. -->
-    <script>
-      import { initMotion } from "../lib/motion/motion-boot";
-      import { mountPreloader } from "../lib/motion/preloader";
-      import { mountHeroReveal } from "../lib/motion/hero-reveal";
-      import { mountSectionReveals } from "../lib/motion/section-reveals";
-      import { mountOverlayMenu } from "../lib/motion/overlay-menu";
-      import { mountCursor } from "../lib/motion/cursor";
-      import { canRun3D } from "../lib/dragon-flight/capability";
-      import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-      const header = document.querySelector<HTMLElement>(".site-header");
-      const hero = document.querySelector<HTMLElement>("#hero");
-      const preEl = document.querySelector<HTMLElement>(".preloader");
-      const stage = document.getElementById("dragon-stage");
-
-      // 1 · Lenis + GSAP ticker + --scroll-progress writer + bug-safe anchors
-      const motion = initMotion();
-
-      // 2 · Ignition preloader → `done` resolves at 60% of the curtain lift
-      const preloader = preEl
-        ? mountPreloader(preEl)
-        : { done: Promise.resolve(), destroy() {} };
-
-      // 3 · Hero choreography hands off from the rising curtain (no gap)
-      if (hero) mountHeroReveal(hero, { startSignal: preloader.done });
-
-      // 4 · Scroll entrances for beats 2–6
-      mountSectionReveals("[data-reveal]");
-
-      // 5 · Overlay menu (needs the boot handle: Lenis stop/start + bug-safe scroll)
-      if (header) mountOverlayMenu(header, { motion });
-
-      // 6 · Drawn cursor (pointer:fine only; no-op otherwise)
-      mountCursor();
-
-      // Dragon sequence background engine — mounts the cinematic Night Fury flight sequence as fixed backdrop
-      if (stage) {
-        import("../lib/dragon-flight/sequence-background").then(({ mountSequenceBackground }) => {
-          mountSequenceBackground(stage);
-          ScrollTrigger.refresh();
-        });
-      }
-
-      // Recompute every trigger's start/end once webfonts settle the layout, so
-      // section reveals + the dragon path measure the final geometry. The tunnel
-      // pin refreshes itself when it lazy-mounts.
-      if (document.fonts?.ready) {
-        document.fonts.ready.then(() => ScrollTrigger.refresh());
-      }
-    </script>
+    <SiteFooter />
   </body>
 </html>
 
@@ -234,18 +61,16 @@ const externalLinks = contactLinks.filter((link) => link.external);
     left: 0.75rem;
     z-index: 200;
     padding: 0.5rem 0.875rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
+    background: var(--surface-1);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
-    font-size: var(--text-meta);
-    font-weight: 550;
+    font-size: 0.875rem;
+    color: var(--text-1);
     transform: translateY(-160%);
-    transition: transform var(--dur-hover) var(--ease-ui);
+    transition: transform var(--dur-hover) var(--ease-out);
   }
 
   .skip-link:focus-visible {
-    /* !important so the on-screen transform wins the cascade regardless of
-       scoped-style ordering in the build output (D2). */
-    transform: translateY(0) !important;
+    transform: translateY(0);
   }
 </style>

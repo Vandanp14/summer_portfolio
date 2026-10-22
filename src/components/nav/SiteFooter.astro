@@ -1,0 +1,137 @@
+---
+import { route } from '../../lib/routes';
+import { navLinks, site } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="u-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-name" href={route('/')}>{site.name}</a>
+        <p class="footer-line">{site.positioning}</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <p class="footer-eyebrow">Site</p>
+        <ul>
+          <li><a href={route('/')}>Home</a></li>
+          {
+            navLinks.map((link) => (
+              <li><a href={route(link.href)}>{link.label}</a></li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer-eyebrow">Elsewhere</p>
+        <ul>
+          <li>
+            <a href={site.links.github} target="_blank" rel="noopener noreferrer">
+              GitHub <span aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li>
+            <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">&#8599;</span>
+            </a>
+          </li>
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <p>&copy; {year} {site.name}. Built with Astro.</p>
+      <a class="archive-link" href={route('/archive/night-fury')}>Night Fury, preserved</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+    margin-top: var(--section);
+    font-size: 0.875rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .footer-brand {
+    max-width: 34ch;
+  }
+
+  .footer-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-1);
+    text-decoration: none;
+  }
+
+  .footer-line {
+    margin-top: 0.5rem;
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  .footer-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 0.75rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.625rem;
+    list-style: none;
+  }
+
+  a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--dur-hover) var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--text-1);
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+  }
+
+  .archive-link {
+    color: var(--signal);
+  }
+
+  .archive-link:hover {
+    color: var(--text-1);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>
