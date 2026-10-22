@@ -1,0 +1,73 @@
+---
+/**
+ * ArrowLink — the site's one link shape. Internal hrefs go through `route()` so
+ * they survive the deploy base path; external ones get a new tab and an arrow.
+ */
+import { route } from '../../lib/routes';
+
+interface Props {
+  href: string;
+  label: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, label, external = false, class: className = '' } = Astro.props;
+const isExternal = external || /^(https?:|mailto:)/.test(href);
+const resolved = isExternal ? href : route(href);
+---
+
+<a
+  class:list={['arrow-link', className]}
+  href={resolved}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <span class="arrow-link__label">{label}</span>
+  <span class="arrow-link__arrow" aria-hidden="true">{isExternal ? '↗' : '→'}</span>
+  {isExternal ? <span class="sr-only">(opens in a new tab)</span> : null}
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--text-1);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .arrow-link__label {
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    transition: border-color var(--dur-hover) var(--ease-out);
+  }
+
+  .arrow-link__arrow {
+    color: var(--text-3);
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      color var(--dur-hover) var(--ease-out);
+  }
+
+  .arrow-link:hover .arrow-link__label {
+    border-color: var(--signal);
+  }
+
+  .arrow-link:hover .arrow-link__arrow {
+    transform: translateX(4px);
+    color: var(--signal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow-link__arrow {
+      transition: color var(--dur-hover) linear;
+    }
+
+    .arrow-link:hover .arrow-link__arrow {
+      transform: none;
+    }
+  }
+</style>

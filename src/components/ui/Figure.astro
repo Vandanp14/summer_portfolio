@@ -1,0 +1,62 @@
+---
+/**
+ * Figure — a captioned plate. Used for diagrams, schematics, and code
+ * artifacts. The "Schematic" badge exists so a recreation is never mistaken for
+ * a screenshot of software that exists.
+ */
+interface Props {
+  caption: string;
+  schematic?: boolean;
+  class?: string;
+}
+
+const { caption, schematic = false, class: className = '' } = Astro.props;
+---
+
+<figure class:list={['figure', className]}>
+  <div class="figure__plate">
+    <slot />
+  </div>
+  <figcaption class="figure__caption">
+    <span class="figure__fig">Fig.</span>
+    <span>{caption}</span>
+    {schematic ? <span class="figure__badge">Schematic</span> : null}
+  </figcaption>
+</figure>
+
+<style>
+  .figure {
+    margin: 0;
+  }
+
+  .figure__plate {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--r-plate);
+    background: var(--surface-1);
+  }
+
+  .figure__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--text-3);
+  }
+
+  .figure__fig {
+    color: var(--text-2);
+  }
+
+  .figure__badge {
+    padding: 0.125rem 0.375rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    color: var(--text-2);
+  }
+</style>
