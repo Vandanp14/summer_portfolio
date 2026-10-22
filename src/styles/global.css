@@ -129,7 +129,7 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: var(--color-canvas);
+    background-color: transparent;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: var(--text-body);
@@ -141,6 +141,11 @@
   #main {
     position: relative;
     z-index: 1;
+    background-color: transparent;
+  }
+
+  section {
+    background-color: transparent !important;
   }
 
   h1, h2, h3 {
@@ -282,7 +287,7 @@ body.overlay-open {
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: var(--color-canvas);
+  background: transparent;
 }
 [data-tunnel-stage] {
   position: absolute;

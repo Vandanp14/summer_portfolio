@@ -103,22 +103,28 @@ import { asset } from "../../lib/assets";
         </div>
       </div>
 
-      <!-- DRAGON SLOT — right two-fifths; island renders behind, poster is the fallback -->
+      <!-- Hero Right Slot — Framer-style glass telemetry badge -->
       <div
-        data-dragon-slot="hero"
         aria-hidden="true"
-        class="hidden min-h-[60vh] lg:col-span-2 lg:block"
+        class="hidden min-h-[50vh] lg:col-span-2 lg:flex flex-col justify-end"
       >
-        <img
-          class="hero-poster h-full max-h-[70vh] w-full object-contain"
-          src={asset("night-fury-portfolio.svg")}
-          width="1600"
-          height="1000"
-          alt=""
-          decoding="async"
-          fetchpriority="high"
-          data-preloader-decode
-        />
+        <div class="w-full rounded-3xl border border-line/40 bg-surface/20 backdrop-blur-xl p-6 flex flex-col justify-between gap-6 shadow-2xl transition-all hover:border-ember/40">
+          <div class="flex items-center justify-between text-meta uppercase text-muted font-mono text-xs">
+            <span class="flex items-center gap-1.5 text-ember font-medium">
+              <span class="h-2 w-2 rounded-full bg-ember animate-pulse"></span>
+              3D Ambient Flight
+            </span>
+            <span>Beat 01</span>
+          </div>
+          <div>
+            <p class="font-display text-xl text-ink leading-snug">Toothless Night Flight</p>
+            <p class="mt-2 text-xs text-muted/90 leading-relaxed">Continuous Apple-style 3D scroll kinematics active behind all narrative sections.</p>
+          </div>
+          <div class="pt-4 border-t border-line/30 flex items-center justify-between font-mono text-[11px] text-muted">
+            <span>SCROLL VELOCITY</span>
+            <span class="text-ink font-semibold">PARALLAX ON</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>

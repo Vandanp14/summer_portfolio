@@ -1,0 +1,461 @@
+---
+import { asset } from "../lib/assets";
+
+const FRAME_COUNT = 181;
+const frames = [
+  { idx: 1, src: asset("images/night-fury/frame_1.jpg"), name: "Glide Horizon", pose: "HORIZONTAL_GLIDE" },
+  { idx: 2, src: asset("images/night-fury/frame_2.jpg"), name: "Bank & Turn", pose: "BANKING_TURN" },
+  { idx: 3, src: asset("images/night-fury/frame_3.jpg"), name: "Steep Climb", pose: "STEEP_ASCENT" },
+  { idx: 4, src: asset("images/night-fury/frame_4.jpg"), name: "Moon Apex", pose: "LUNAR_APEX" },
+  { idx: 5, src: asset("images/night-fury/frame_5.jpg"), name: "Thrill Dive", pose: "VELOCITY_DIVE" },
+  { idx: 6, src: asset("images/night-fury/frame_6.jpg"), name: "Cloud Flare", pose: "CLOUD_FLARE" },
+];
+
+const layerBg = (i: number) => `background-image:url(${frames[i].src})`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Night Fury — Apex Predator</title>
+    <meta name="description" content="The Night Fury. Speed, stealth, and bond. An Apple-style showcase." />
+    <meta name="theme-color" content="#050506" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href={asset("night-fury-portfolio.svg")} />
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link href="https://fonts.bunny.net/css?family=fraunces:opsz,wght@96,600;96,700&family=manrope:wght@400;500;600" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.remove("no-js");document.documentElement.classList.add("has-js");</script>
+    <style is:global>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      :root{color-scheme:dark}
+      html{background:#050506;color:#f4f3f0;font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+      body{min-height:100dvh;background:transparent}
+      ::selection{background:#e5484d;color:#050506}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav class="nf-nav">
+      <div class="nf-nav-inner">
+        <a href={asset("")} class="nf-nav-brand">
+          <svg width="16" height="16" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M50 10L60 40L90 45L65 65L75 95L50 75L25 95L35 65L10 45L40 40Z" fill="#e5484d"/></svg>
+          Night Fury
+        </a>
+        <div class="nf-nav-links">
+          <a href="#scrub">Flight</a>
+          <a href="#features">Features</a>
+          <a href="#gallery">Gallery</a>
+          <a href={asset("")} class="nf-nav-cta">Portfolio &rarr;</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ HERO = full-screen video ============ -->
+    <section class="nf-hero" id="hero">
+      <div class="nf-hero-video">
+        <video autoplay muted loop playsinline preload="auto" poster={asset("images/night-fury/frame_3.jpg")}>
+          <source src={asset("videos/night-fury-flight.webm")} type="video/webm" />
+          <source src={asset("videos/night-fury-flight.mp4")} type="video/mp4" />
+        </video>
+      </div>
+      <div class="nf-hero-scrim"></div>
+      <div class="nf-hero-content">
+        <p class="nf-hero-eyebrow">Dragon species</p>
+        <h1 class="nf-hero-title">Night Fury</h1>
+        <p class="nf-hero-sub">The apex predator of the dragon world</p>
+        <div class="nf-scroll-hint">
+          <svg width="14" height="22" viewBox="0 0 14 22" fill="none"><rect x="1" y="1" width="12" height="20" rx="6" stroke="currentColor" stroke-width="1.5" opacity=".3"/><circle cx="7" cy="7" r="2.5" fill="currentColor" class="nf-scroll-dot"/></svg>
+        </div>
+      </div>
+      <div class="nf-hero-badge">
+        <span class="nf-dot nf-dot--green"></span>
+        Video background · MP4
+      </div>
+    </section>
+
+    <!-- ============ SCRUB = pinned canvas image sequence ============ -->
+    <section class="nf-scrub" id="scrub">
+      <div class="nf-scrub-stage" id="scrubStage">
+        <canvas id="scrubCanvas" aria-hidden="true"></canvas>
+        <div class="nf-scrub-scrim"></div>
+
+        <article class="nf-scrub-copy" data-scene="0">
+          <span class="nf-scrub-eyebrow">01 — Lift-off</span>
+          <h2 class="nf-scrub-heading">Breaking the<br/>surface.</h2>
+          <p class="nf-scrub-body">From still to supersonic in a single boundary layer.</p>
+        </article>
+
+        <article class="nf-scrub-copy" data-scene="1">
+          <span class="nf-scrub-eyebrow">02 — Ascent</span>
+          <h2 class="nf-scrub-heading">Climbing through<br/>the aurora.</h2>
+          <p class="nf-scrub-body">Ionized air glows green against black scales at mach speeds.</p>
+        </article>
+
+        <article class="nf-scrub-copy" data-scene="2">
+          <span class="nf-scrub-eyebrow">03 — Dive</span>
+          <h2 class="nf-scrub-heading">Gravity is just<br/>a suggestion.</h2>
+          <p class="nf-scrub-body">A controlled fall — 10,000 feet in under two heartbeats.</p>
+        </article>
+
+        <div class="nf-scrub-progress" aria-hidden="true"><span id="scrubPct">0%</span></div>
+      </div>
+    </section>
+    <div class="nf-scrub-spacer" id="scrubSpacer"></div>
+
+    <!-- ============ FEATURES SPLIT ============ -->
+    <section class="nf-split" id="features">
+      <div class="nf-split-rail">
+        <div class="nf-split-block" data-feature="0">
+          <span class="nf-feature-eyebrow">01 · Speed</span>
+          <h2 class="nf-feature-title">Mach 10+ in<br/>a vertical dive.</h2>
+          <p class="nf-feature-body">The fastest dragon ever recorded. A sonic boom that arrives after the dragon has already passed.</p>
+          <div class="nf-feature-stats">
+            <div><span class="nf-stat-val">10+</span><span class="nf-stat-lbl">Mach speed</span></div>
+            <div><span class="nf-stat-val">0–60</span><span class="nf-stat-lbl">Instant</span></div>
+            <div><span class="nf-stat-val">∞</span><span class="nf-stat-lbl">Endurance</span></div>
+          </div>
+        </div>
+
+        <div class="nf-split-block" data-feature="1">
+          <span class="nf-feature-eyebrow">02 · Stealth</span>
+          <h2 class="nf-feature-title">Invisible against<br/>the night.</h2>
+          <p class="nf-feature-body">Light-absorbing carbon scales, retractable teeth, folding wings — a ghost that strikes without warning.</p>
+          <div class="nf-feature-stats">
+            <div><span class="nf-stat-val">0%</span><span class="nf-stat-lbl">Light reflectivity</span></div>
+            <div><span class="nf-stat-val">—60dB</span><span class="nf-stat-lbl">Silent flight</span></div>
+            <div><span class="nf-stat-val">360°</span><span class="nf-stat-lbl">Awareness</span></div>
+          </div>
+        </div>
+
+        <div class="nf-split-block" data-feature="2">
+          <span class="nf-feature-eyebrow">03 · Firepower</span>
+          <h2 class="nf-feature-title">Plasma bolts at<br/>6 rounds per second.</h2>
+          <p class="nf-feature-body">Acetylene-oxygen plasma. 6000°C at the point of impact. The signature rapid-fire volley levels a target in seconds.</p>
+          <div class="nf-feature-stats">
+            <div><span class="nf-stat-val">6000°C</span><span class="nf-stat-lbl">Plasma temp</span></div>
+            <div><span class="nf-stat-val">6/s</span><span class="nf-stat-lbl">Rapid fire</span></div>
+            <div><span class="nf-stat-val">20m</span><span class="nf-stat-lbl">Blast radius</span></div>
+          </div>
+        </div>
+
+        <div class="nf-split-block" data-feature="3">
+          <span class="nf-feature-eyebrow">04 · Bond</span>
+          <h2 class="nf-feature-title">One rider.<br/>One dragon.</h2>
+          <p class="nf-feature-body">A symbiotic partnership sealed by a moment of mercy. Together, they fly as a single living creature.</p>
+          <blockquote class="nf-quote">&ldquo;We don't have to kill them to be strong.&rdquo;<cite>— Hiccup</cite></blockquote>
+        </div>
+      </div>
+
+      <div class="nf-split-media" id="featureMedia" aria-hidden="true">
+        <div class="nf-media-layer active" data-layer="0" style={layerBg(0)}></div>
+        <div class="nf-media-layer" data-layer="1" style={layerBg(2)}></div>
+        <div class="nf-media-layer" data-layer="2" style={layerBg(4)}></div>
+        <div class="nf-media-layer" data-layer="3" style={layerBg(3)}></div>
+        <div class="nf-media-shade"></div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="nf-gallery" id="gallery">
+      <div class="nf-gallery-header">
+        <p class="nf-gallery-eyebrow">Keyframes</p>
+        <h2 class="nf-gallery-title">Flight sequence.</h2>
+      </div>
+      <div class="nf-gallery-grid">
+        {frames.map((f) => (
+          <figure class="nf-gallery-card">
+            <div class="nf-gallery-img-wrap">
+              <img src={f.src} alt={f.name} loading="lazy" />
+              <span class="nf-gallery-pose">{f.pose}</span>
+            </div>
+            <figcaption>{f.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="nf-cta">
+      <div class="nf-cta-inner">
+        <p class="nf-cta-eyebrow">Night Flight portfolio</p>
+        <h2 class="nf-cta-title">Built with the same<br/>obsession for detail.</h2>
+        <a href={asset("")} class="nf-cta-btn">
+          <span>Explore the portfolio</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <footer class="nf-footer">
+        <span>Astro · GSAP · Three.js</span>
+        <span>&copy; Vandan Patel</span>
+      </footer>
+    </section>
+
+    <script>
+      import { asset } from "../lib/assets";
+      import gsap from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+      gsap.registerPlugin(ScrollTrigger);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const FRAME_COUNT = 181;
+
+      // —— NAV HIDE ——
+      const nav = document.querySelector(".nf-nav");
+      let lastY = 0;
+      if (nav) {
+        window.addEventListener("scroll", () => {
+          const y = window.scrollY;
+          if (y > 100) nav.classList.toggle("nf-nav--hidden", y > lastY);
+          lastY = y;
+        }, { passive: true });
+      }
+
+      // —— SCROLL DOT BOUNCE ——
+      if (!reduce) {
+        gsap.to(".nf-scroll-dot", { y: 6, duration: 1, repeat: -1, yoyo: true, ease: "power2.inOut" });
+      }
+
+      // ============================================
+      // PINNED IMAGE-SEQUENCE SCRUB (181 frames)
+      // ============================================
+      async function bootScrub() {
+        const canvas = document.getElementById("scrubCanvas") as HTMLCanvasElement | null;
+        const stage = document.getElementById("scrubStage") as HTMLElement | null;
+        const pinSection = document.getElementById("scrub") as HTMLElement | null;
+        const pctEl = document.getElementById("scrubPct") as HTMLElement | null;
+        if (!canvas || !stage || !pinSection) return;
+
+        const ctx = canvas.getContext("2d", { alpha: false }) as CanvasRenderingContext2D | null;
+        if (!ctx) return;
+
+        const W = 1376, H = 768;
+        const DPR = Math.min(window.devicePixelRatio || 1, 2);
+        let cw = 0, ch = 0, current = 0, target = 0;
+        let framesArr: ImageBitmap[] = [];
+        let lastFrame: ImageBitmap | null = null;
+
+        function resize() {
+          cw = canvas.clientWidth; ch = canvas.clientHeight;
+          canvas.width = Math.round(cw * DPR); canvas.height = Math.round(ch * DPR);
+          if (framesArr.length) drawFrame(framesArr[Math.round(current)]);
+        }
+
+        function drawFrame(bmp: ImageBitmap | undefined) {
+          if (!bmp) return;
+          const s = Math.max(cw / W, ch / H);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          ctx.fillStyle = "#050506"; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(bmp, (cw - W * s) / 2, (ch - H * s) / 2, W * s, H * s);
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        // Preload frames in batches
+        const all: (ImageBitmap | undefined)[] = new Array(FRAME_COUNT);
+        let done = 0;
+
+        async function loadRange(start: number, end: number) {
+          for (let i = start; i < end; i++) {
+            try {
+              const r = await fetch(asset(`images/night-fury/sequence/frame_${String(i).padStart(4, "0")}.jpg`));
+              const blob = await r.blob();
+              all[i] = await createImageBitmap(blob);
+            } catch { /* skip failed frames */ }
+            done++;
+            if (pctEl) pctEl.textContent = Math.round(done / FRAME_COUNT * 100) + "%";
+          }
+        }
+
+        await loadRange(0, 60);
+        framesArr = all.filter(Boolean) as ImageBitmap[];
+        if (reduce) { drawFrame(framesArr[Math.floor(framesArr.length * 0.5)]); return; }
+        drawFrame(framesArr[0]);
+        loadRange(60, FRAME_COUNT); // background
+
+        // ScrollTrigger pin + scrub
+        ScrollTrigger.create({
+          trigger: pinSection, start: "top top", end: "bottom bottom",
+          pin: stage, pinSpacing: false, anticipatePin: 1, scrub: 1,
+          onUpdate: (self) => { target = self.progress * (FRAME_COUNT - 1); },
+        });
+
+        // Scene copy timeline (Apple "scene" recipe)
+        const s1 = document.querySelector('[data-scene="0"]') as HTMLElement | null;
+        const s2 = document.querySelector('[data-scene="1"]') as HTMLElement | null;
+        const s3 = document.querySelector('[data-scene="2"]') as HTMLElement | null;
+
+        if (s1 && s2 && s3) {
+          gsap.set(s1, { autoAlpha: 1, y: 0 });
+          const tl = gsap.timeline({
+            defaults: { overwrite: "auto" },
+            scrollTrigger: {
+              trigger: pinSection, start: "top top", end: "bottom bottom",
+              scrub: 1,
+            },
+          });
+          tl.to(s1, { autoAlpha: 0, y: -30, duration: 8, ease: "power3.in" }, 28)
+            .fromTo(s2, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 6, ease: "expo.out" }, 36)
+            .to(s2, { autoAlpha: 0, y: -30, duration: 8, ease: "power3.in" }, 62)
+            .fromTo(s3, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 6, ease: "expo.out" }, 70);
+        }
+
+        function tick() {
+          current += (target - current) * 0.15;
+          const idx = Math.round(Math.max(0, Math.min(FRAME_COUNT - 1, current)));
+          const frame = framesArr[idx];
+          if (frame && frame !== lastFrame) { drawFrame(frame); lastFrame = frame; }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================
+      // STICKY MEDIA SPLIT (Uber/Stripe pattern)
+      // ============================================
+      function bootSplit() {
+        const layers = [...document.querySelectorAll(".nf-media-layer")] as HTMLElement[];
+        const blocks = [...document.querySelectorAll(".nf-split-block")] as HTMLElement[];
+
+        function setActive(i: number) {
+          layers.forEach((l, j) => l.classList.toggle("active", i === j));
+        }
+
+        blocks.forEach((b, i) => {
+          ScrollTrigger.create({
+            trigger: b, start: "top 55%", end: "bottom 45%",
+            onEnter: () => setActive(i),
+            onEnterBack: () => setActive(i),
+          });
+        });
+
+        if (!reduce) {
+          blocks.forEach((b) => {
+            gsap.from(b.querySelectorAll(".nf-feature-eyebrow, .nf-feature-title, .nf-feature-body, .nf-feature-stats, .nf-quote"), {
+              y: 30, autoAlpha: 0, duration: 0.9, ease: "expo.out", stagger: 0.08,
+              scrollTrigger: { trigger: b, start: "top 72%", once: true },
+            });
+          });
+        }
+
+        setActive(0);
+      }
+
+      // ============================================
+      // BOOT
+      // ============================================
+      bootScrub();
+      bootSplit();
+
+      if (document.fonts?.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+    </script>
+
+    <style is:global>
+      /* ===== NAV ===== */
+      .nf-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:.6rem 1.5rem;background:rgba(5,5,6,.65);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.05);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+      .nf-nav--hidden{transform:translateY(-100%)}
+      .nf-nav-inner{max-width:80rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+      .nf-nav-brand{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;color:#f4f3f0;text-decoration:none}
+      .nf-nav-links{display:flex;align-items:center;gap:1.5rem}
+      .nf-nav-links a{font-size:.75rem;font-weight:500;color:rgba(244,243,240,.5);text-decoration:none;transition:color .2s}
+      .nf-nav-links a:hover{color:#f4f3f0}
+      .nf-nav-cta{padding:.3rem .8rem!important;border-radius:99px;background:#e5484d;color:#fff!important;font-weight:600!important;font-size:.7rem!important}
+      @media(max-width:640px){.nf-nav-links a:not(.nf-nav-cta){display:none}.nf-nav{padding:.5rem 1rem}}
+
+      /* ===== HERO ===== */
+      .nf-hero{position:relative;height:100vh;overflow:hidden;display:grid;place-items:center}
+      .nf-hero-video{position:absolute;inset:0}
+      .nf-hero-video video{width:100%;height:100%;object-fit:cover}
+      .nf-hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% 45%,rgba(5,5,6,.1) 0,rgba(5,5,6,.45) 70%,rgba(5,5,6,.8) 100%),linear-gradient(180deg,rgba(5,5,6,.5) 0,rgba(5,5,6,.15) 50%,rgba(5,5,6,.7) 100%)}
+      .nf-hero-content{position:relative;z-index:2;text-align:center}
+      .nf-hero-eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(244,243,240,.45);margin-bottom:1rem}
+      .nf-hero-title{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:clamp(3.5rem,12vw,10rem);font-weight:700;line-height:.88;letter-spacing:-.035em;color:#f4f3f0;margin-bottom:1rem;text-shadow:0 2px 40px rgba(0,0,0,.5)}
+      .nf-hero-sub{font-size:clamp(1rem,1.3vw,1.2rem);color:rgba(244,243,240,.5);max-width:32ch;margin:0 auto}
+      .nf-scroll-hint{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);z-index:2}
+      .nf-scroll-hint svg{opacity:.35}
+      .nf-hero-badge{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);font-size:.6rem;color:rgba(244,243,240,.35);backdrop-filter:blur(8px)}
+      .nf-dot{width:4px;height:4px;border-radius:50%}.nf-dot--green{background:#57e389}
+      @media(max-width:640px){.nf-hero-badge{display:none}}
+
+      /* ===== SCRUB ===== */
+      .nf-scrub{position:relative;height:100vh;overflow:hidden;z-index:1}
+      .nf-scrub-stage{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:1}
+      .nf-scrub-stage canvas{display:block;width:100%;height:100%}
+      .nf-scrub-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,6,.45) 0,transparent 35%,transparent 60%,rgba(5,5,6,.55) 100%)}
+      .nf-scrub-copy{position:absolute;z-index:3;visibility:hidden}
+      .nf-scrub-copy[data-scene="0"]{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;max-width:520px;padding:0 6vw}
+      .nf-scrub-copy[data-scene="1"]{bottom:18vh;left:6vw;text-align:left;max-width:480px}
+      .nf-scrub-copy[data-scene="2"]{bottom:18vh;right:6vw;text-align:right;max-width:480px}
+      .nf-scrub-eyebrow{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#e5484d;font-weight:600;display:block;margin-bottom:.6rem}
+      .nf-scrub-heading{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:clamp(1.8rem,3.6vw,3.5rem);font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#f4f3f0}
+      .nf-scrub-body{font-size:.9rem;line-height:1.5;color:rgba(244,243,240,.5);margin-top:.5rem;max-width:38ch}
+      .nf-scrub-copy[data-scene="0"] .nf-scrub-body{margin:.5rem auto 0}
+      .nf-scrub-progress{position:fixed;top:0;left:0;z-index:10;padding:.3rem .6rem;font-size:.55rem;color:rgba(244,243,240,.25);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+      .nf-scrub-spacer{height:500vh;position:relative;z-index:0}
+      @media(max-width:640px){.nf-scrub-spacer{height:350vh}.nf-scrub-copy[data-scene="1"],.nf-scrub-copy[data-scene="2"]{bottom:12vh;left:5vw;right:5vw;text-align:center;max-width:none}}
+
+      /* ===== FEATURES SPLIT ===== */
+      .nf-split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;background:#08080c;position:relative;z-index:2}
+      .nf-split-rail{padding:0}
+      .nf-split-block{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10vh 8% 10vh 12%;gap:.5rem}
+      .nf-feature-eyebrow{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#e5484d;font-weight:600}
+      .nf-feature-title{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:clamp(1.6rem,3vw,3rem);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:#f4f3f0;margin:.4rem 0}
+      .nf-feature-body{font-size:.9rem;line-height:1.6;color:rgba(244,243,240,.5);max-width:40ch}
+      .nf-feature-stats{display:flex;gap:2rem;margin-top:.8rem}
+      .nf-stat-val{display:block;font-family:"Fraunces",ui-serif,Georgia,serif;font-size:1.6rem;font-weight:600;color:#f4f3f0;font-variant-numeric:tabular-nums;line-height:1.1}
+      .nf-stat-lbl{font-size:.65rem;color:rgba(244,243,240,.35)}
+      .nf-quote{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:1.1rem;font-style:italic;color:rgba(244,243,240,.6);margin-top:.5rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.06)}
+      .nf-quote cite{display:block;font-size:.75rem;font-style:normal;color:rgba(244,243,240,.3);margin-top:.3rem}
+      .nf-split-media{position:sticky;top:0;height:100vh;overflow:hidden;background:#050506}
+      .nf-media-layer{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+      .nf-media-layer.active{opacity:1;transform:scale(1)}
+      .nf-media-layer[data-layer="0"]{opacity:1;transform:none}
+      .nf-media-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,6,.1) 0,rgba(5,5,6,.4) 100%);pointer-events:none}
+      @media(max-width:900px){
+        .nf-split{grid-template-columns:1fr}
+        .nf-split-media{position:sticky;height:40vh;order:-1}
+        .nf-split-block{min-height:auto;padding:5rem 7%}
+        .nf-split-block:first-child{padding-top:7rem}
+      }
+
+      /* ===== GALLERY ===== */
+      .nf-gallery{padding:6rem 2rem;background:#050506;position:relative;z-index:2}
+      .nf-gallery-header{max-width:72rem;margin:0 auto 3rem}
+      .nf-gallery-eyebrow{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#e5484d;font-weight:600;margin-bottom:.5rem}
+      .nf-gallery-title{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#f4f3f0}
+      .nf-gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:72rem;margin:0 auto}
+      .nf-gallery-card{position:relative;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1);cursor:pointer}
+      .nf-gallery-card:hover{border-color:rgba(229,72,77,.35);transform:translateY(-3px)}
+      .nf-gallery-img-wrap{position:relative;aspect-ratio:16/9;overflow:hidden}
+      .nf-gallery-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+      .nf-gallery-card:hover img{transform:scale(1.07)}
+      .nf-gallery-pose{position:absolute;bottom:.4rem;right:.4rem;padding:.15rem .45rem;font-size:.55rem;font-weight:600;letter-spacing:.04em;border-radius:5px;background:rgba(5,5,6,.7);color:#57e389;backdrop-filter:blur(4px)}
+      .nf-gallery-card figcaption{padding:.6rem .8rem;font-size:.8rem;font-weight:500;color:rgba(244,243,240,.7)}
+      @media(max-width:860px){.nf-gallery-grid{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:520px){.nf-gallery-grid{grid-template-columns:1fr}}
+
+      /* ===== CTA ===== */
+      .nf-cta{padding:8rem 2rem 3rem;text-align:center;position:relative;z-index:2;background:radial-gradient(ellipse 50% 30% at 50% 30%,rgba(229,72,77,.05) 0,transparent 70%)}
+      .nf-cta-inner{max-width:36rem;margin:0 auto}
+      .nf-cta-eyebrow{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#e5484d;font-weight:600;margin-bottom:.6rem}
+      .nf-cta-title{font-family:"Fraunces",ui-serif,Georgia,serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:600;line-height:1.02;letter-spacing:-.02em;color:#f4f3f0;margin-bottom:1.5rem}
+      .nf-cta-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:99px;background:#e5484d;color:#fff;font-size:.85rem;font-weight:600;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+      .nf-cta-btn:hover{transform:scale(1.03);box-shadow:0 8px 30px rgba(229,72,77,.3)}
+      .nf-footer{margin-top:5rem;display:flex;justify-content:center;gap:2rem;font-size:.65rem;color:rgba(244,243,240,.2)}
+
+      /* ===== REDUCED MOTION ===== */
+      @media(prefers-reduced-motion:reduce){
+        .nf-nav{transition:none}
+        .nf-gallery-card,.nf-gallery-card img{transition:none}
+        .nf-gallery-card:hover{transform:none}
+        .nf-gallery-card:hover img{transform:none!important}
+        .nf-media-layer{transition:none}
+        .nf-feature-stats,.nf-feature-body,.nf-feature-title,.nf-feature-eyebrow,.nf-quote{opacity:1!important;transform:none!important}
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+/**
+ * NIGHT FURY FLIGHT CONTROL & TELEMETRY SECTION
+ * Interactive control console for the background Night Fury flight sequence animation.
+ */
+import { asset } from "../../lib/assets";
+
+const frames = [
+  { id: 1, src: asset("images/night-fury/frame_1.jpg"), name: "Glide Horizon", pose: "HORIZONTAL_GLIDE", desc: "Outstretched wings gliding horizontal over misty mountain ranges under northern lights." },
+  { id: 2, src: asset("images/night-fury/frame_2.jpg"), name: "Bank & Turn", pose: "BANKING_TURN", desc: "Tilting body, dipping left wing toward the viewer with bright emerald green eye glow." },
+  { id: 3, src: asset("images/night-fury/frame_3.jpg"), name: "Steep Climb", pose: "STEEP_ASCENT", desc: "Pitching upward vertically, catching moonlight and aurora waves in a high-thrust climb." },
+  { id: 4, src: asset("images/night-fury/frame_4.jpg"), name: "Moon Apex", pose: "LUNAR_APEX", desc: "Leveling out silhouetted against a full glowing moon at peak flight altitude." },
+  { id: 5, src: asset("images/night-fury/frame_5.jpg"), name: "Thrill Dive", pose: "VELOCITY_DIVE", desc: "Angling downward into a high-velocity dive with cyan plasma trails." },
+  { id: 6, src: asset("images/night-fury/frame_6.jpg"), name: "Cloud Flare", pose: "CLOUD_FLARE", desc: "Flaring out wings broad right above cloud cover to level into cruising flight." }
+];
+---
+
+<section id="flight-sequence" aria-labelledby="sequence-title" class="relative isolate py-24 sm:py-32">
+  <div data-reveal class="w-full px-4 sm:px-8 lg:px-12">
+    
+    <!-- HEADER -->
+    <div class="grid gap-x-8 gap-y-6 lg:grid-cols-12 lg:items-end mb-12">
+      <div class="lg:col-span-8">
+        <p class="flex items-center gap-2 text-eyebrow uppercase text-muted">
+          <span aria-hidden="true" class="inline-block h-2 w-2 rounded-full bg-ember"></span>
+          <span>Ambient Engine</span>
+          <span aria-hidden="true" class="inline-block h-px w-8 bg-line"></span>
+          <span class="text-ember">Night Fury Scroll Sequence</span>
+        </p>
+        <h2 id="sequence-title" class="mt-4 font-display text-title text-ink">
+          Cinematic Flight Engine
+        </h2>
+        <p class="mt-4 max-w-[42rem] text-lede text-muted">
+          The background experience is driven by a 6-keyframe image sequence. As you scroll down the page, the Night Fury seamlessly transitions through each flight pose.
+        </p>
+        <a href={asset("night-fury")} class="group mt-6 inline-flex items-center gap-2 rounded-full border border-ember/40 bg-ember/10 px-5 py-2.5 text-meta text-ember transition-all duration-300 hover:bg-ember hover:text-canvas">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-ember"></span>
+          </span>
+          <span class="font-semibold">Apple-style showcase</span>
+          <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-4 lg:text-right">
+        <div class="inline-flex items-center gap-3 rounded-full border border-line/60 bg-surface/60 px-4 py-2 text-meta text-muted backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-ember"></span>
+          </span>
+          <span>Scroll page to scrub background layer</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEYFRAMES GRID SHOWCASE -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {frames.map((f) => (
+        <div class="group relative rounded-2xl border border-line/50 bg-surface/30 p-4 backdrop-blur-md transition-all duration-300 hover:border-ember/60 hover:bg-surface/50">
+          <div class="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-black/80">
+            <img
+              src={f.src}
+              alt={f.name}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-2">
+              <span class="px-2 py-0.5 text-xs font-mono rounded bg-canvas/80 text-ink border border-line/40 backdrop-blur-md">
+                BEAT 0{f.id}
+              </span>
+            </div>
+            <div class="absolute bottom-3 right-3 z-10">
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-ember/80 text-canvas font-semibold">
+                {f.pose}
+              </span>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <h3 class="font-display text-lg text-ink group-hover:text-ember transition-colors">
+              {f.name}
+            </h3>
+            <p class="mt-2 text-xs text-muted leading-relaxed">
+              {f.desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

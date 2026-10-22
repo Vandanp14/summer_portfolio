@@ -28,3 +28,9 @@ pnpm-debug.log*
 # local tooling artifacts
 .playwright-mcp/
 desktop-full.png
+
+# local tooling artifacts (revamp)
+scratch/
+.opencode/
+.superpowers/
+master_resume.json

@@ -5,6 +5,7 @@
  * Content stays data-driven (footerNote corrected to Astro upstream).
  */
 import { profile, contactLinks } from "../data/portfolio";
+import { asset } from "../lib/assets";
 
 const year = new Date().getFullYear();
 const github = contactLinks.find((l) => l.label === "GitHub")?.href ?? "https://github.com/Vandanp14";
@@ -27,6 +28,13 @@ const github = contactLinks.find((l) => l.label === "GitHub")?.href ?? "https://
 
       <p class="text-meta text-muted">
         <span class="tabular-nums">&copy; {year}</span>
+        <span aria-hidden="true" class="mx-2 text-line">/</span>
+        <a
+          href={asset("night-fury")}
+          class="inline-flex min-h-12 items-center transition-colors duration-200 hover:text-ember"
+        >
+          Showcase<span aria-hidden="true" class="ml-2 text-ember">&rarr;</span>
+        </a>
         <span aria-hidden="true" class="mx-2 text-line">/</span>
         <a
           href={github}

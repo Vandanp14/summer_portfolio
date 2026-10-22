@@ -20,6 +20,7 @@ import { profile, contactLinks } from "../data/portfolio";
 interface Props {
   title?: string;
   description?: string;
+  hideShowcaseNav?: boolean;
 }
 
 const {
@@ -27,15 +28,23 @@ const {
   description = "Vandan Patel — computer science student and incoming software engineering intern building clean, useful software.",
 } = Astro.props;
 
-// Overlay-menu index — mirrors the sections' 01–06 eyebrow system.
-const navItems = [
+// Overlay-menu index — mirrors the sections' 01–07 eyebrow system.
+interface NavItem {
+  href: string;
+  num: string;
+  label: string;
+  external?: boolean;
+}
+const navItems: NavItem[] = [
   { href: "#about", num: "01", label: "About" },
   { href: "#experience", num: "02", label: "Experience" },
-  { href: "#projects", num: "03", label: "Projects" },
-  { href: "#skills", num: "04", label: "Skills" },
-  { href: "#journeys", num: "05", label: "Journeys" },
-  { href: "#contact", num: "06", label: "Contact" },
-] as const;
+  { href: "#flight-sequence", num: "03", label: "Flight Sequence" },
+  { href: "#projects", num: "04", label: "Projects" },
+  { href: "#skills", num: "05", label: "Skills" },
+  { href: "#journeys", num: "06", label: "Journeys" },
+  { href: "#contact", num: "07", label: "Contact" },
+  { href: asset("night-fury"), num: "★", label: "Showcase", external: true },
+];
 
 const externalLinks = contactLinks.filter((link) => link.external);
 ---
@@ -97,6 +106,8 @@ const externalLinks = contactLinks.filter((link) => link.external);
               <li>
                 <a
                   href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
                   class="overlay-menu__link group flex items-baseline gap-4 py-1 font-display text-[clamp(2.25rem,8vw,5rem)] leading-[1.05] tracking-[-0.02em] text-ink transition-colors duration-200 hover:text-ember"
                 >
                   <span
@@ -107,6 +118,7 @@ const externalLinks = contactLinks.filter((link) => link.external);
                   </span>
                   <span class="transition-transform duration-200 group-hover:translate-x-2">
                     {item.label}
+                    {item.external ? <span aria-hidden="true" class="ml-2 text-ember text-[0.4em] align-super">&#8599;</span> : null}
                   </span>
                 </a>
               </li>
@@ -197,14 +209,11 @@ const externalLinks = contactLinks.filter((link) => link.external);
       // 6 · Drawn cursor (pointer:fine only; no-op otherwise)
       mountCursor();
 
-      // Dragon island — gate BEFORE importing three so the ~226KB chunk never
-      // loads on reduced-motion / low-end / no-WebGL clients (the SVG poster
-      // stays). Capable clients import + mount immediately ("at load"), after
-      // Lenis/ScrollTrigger exist so its own ScrollTrigger reads virtual scroll.
-      if (stage && canRun3D()) {
-        import("../lib/dragon-flight/dragon-flight").then(({ default: mountDragonFlight }) => {
-          mountDragonFlight(stage);
-          ScrollTrigger.refresh(); // new trigger created — remeasure
+      // Dragon sequence background engine — mounts the cinematic Night Fury flight sequence as fixed backdrop
+      if (stage) {
+        import("../lib/dragon-flight/sequence-background").then(({ mountSequenceBackground }) => {
+          mountSequenceBackground(stage);
+          ScrollTrigger.refresh();
         });
       }
 
