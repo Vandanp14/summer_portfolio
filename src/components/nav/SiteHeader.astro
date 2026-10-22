@@ -1,6 +1,7 @@
 ---
 import { route, isActive } from '../../lib/routes';
 import { navLinks, site } from '../../data/site';
+import ThemeToggle from './ThemeToggle.astro';
 
 const current = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ''), '') || '/';
 ---
@@ -26,6 +27,8 @@ const current = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+
     </nav>
 
     <div class="actions">
+      <ThemeToggle />
+
       <a class="resume" href={site.links.resume} target="_blank" rel="noopener noreferrer">
         Resume
         <span aria-hidden="true">&#8599;</span>

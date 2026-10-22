@@ -1,0 +1,91 @@
+---
+/**
+ * ThemeToggle — one control, two states, remembered.
+ *
+ * The resolved theme is set on `<html data-theme>` by an inline script in Base
+ * before first paint, so this button only has to read the current value and
+ * flip it. The label always names the action, never the state.
+ */
+---
+
+<button class="theme" type="button" data-theme-toggle aria-label="Switch to light mode">
+  <svg class="theme__icon theme__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.25"></circle>
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+  </svg>
+  <svg class="theme__icon theme__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.4A8.5 8.5 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4Z"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  if (button) {
+    const sync = () => {
+      const light = root.dataset.theme === 'light';
+      button.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', light ? '#f5f5f7' : '#050506');
+    };
+
+    sync();
+
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Private mode: the toggle still works for this page view.
+      }
+      sync();
+    });
+  }
+</script>
+
+<style>
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: var(--r-pill);
+    color: var(--text-2);
+    transition:
+      color var(--dur-hover) var(--ease-out),
+      border-color var(--dur-hover) var(--ease-out);
+  }
+
+  .theme:hover {
+    color: var(--text-1);
+    border-color: var(--border);
+  }
+
+  .theme__icon {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Show the destination, not the current state: in dark mode offer the sun. */
+  .theme__icon--moon {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme__icon--sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme__icon--moon {
+    display: block;
+  }
+</style>
