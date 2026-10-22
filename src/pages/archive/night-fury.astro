@@ -1,5 +1,5 @@
 ---
-import { asset } from "../lib/assets";
+import { asset } from "../../lib/assets";
 
 const FRAME_COUNT = 181;
 const frames = [
@@ -195,7 +195,7 @@ const layerBg = (i: number) => `background-image:url(${frames[i].src})`;
     </section>
 
     <script>
-      import { asset } from "../lib/assets";
+      import { asset } from "../../lib/assets";
       import gsap from "gsap";
       import { ScrollTrigger } from "gsap/ScrollTrigger";
 
