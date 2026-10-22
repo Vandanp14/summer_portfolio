@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 // assets through import.meta.env.BASE_URL (see src/lib/assets.ts) so they
 // resolve correctly both in dev and on the deployed subpath.
 export default defineConfig({
+  site: 'https://vandanpatel.me',
   base: '/~vpatel4/portfolio',
   output: 'static',
   vite: {

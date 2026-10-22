@@ -38,6 +38,7 @@ const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={route('/favicon.svg')} />
     <link rel="apple-touch-icon" href={route('/apple-touch-icon.png')} />
 
