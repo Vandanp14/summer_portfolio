@@ -624,11 +624,179 @@ def generate_avatar():
     icon_180.save('public/apple-touch-icon.png', format='PNG', optimize=True)
     print("Saved public/apple-touch-icon.png, public/icon-192.png, public/icon-512.png")
 
+
+# ==============================================================================
+# 7. PROJECT MOCKUP 5: FANATICS PRODUCT BUILDER API & AI (1280 x 800)
+# ==============================================================================
+def generate_project_fanatics():
+    print("Generating Project Mockup: Fanatics Product Builder API (1280 x 800)...")
+    W, H = 1280, 800
+    img = Image.new('RGBA', (W, H), C_CANVAS)
+    draw = ImageDraw.Draw(img)
+    draw_dot_grid(draw, W, H, spacing=28, color=(255, 255, 255, 8))
+    draw_radial_glow(img, 980, 260, 320, C_EMBER, max_alpha=50)
+    draw_radial_glow(img, 260, 520, 260, C_CYAN, max_alpha=35)
+
+    wx, wy, ww, wh = 48, 48, W - 96, H - 96
+    f_mono = get_font('mono', 13)
+    f_title = get_font('sans', 20, bold=True)
+    f_head = get_font('sans', 15, bold=True)
+    f_small = get_font('mono', 12)
+    f_big = get_font('mono', 28, bold=True)
+
+    draw_mac_window_header(draw, wx, wy, ww, wh, "fanatics-platform — Product Builder API & Bedrock AgentCore Copilot", f_mono)
+
+    content_y = wy + 64
+
+    # KPI Banner
+    stat_cards = [
+        {"val": "37 ms", "label": "WORST-CASE QUERY LATENCY", "color": C_ACID_GREEN},
+        {"val": "82,000", "label": "STAGING RECORDS PROCESSED", "color": C_CYAN},
+        {"val": "5 Endpoints", "label": "DYNAMIC OPENAPI 3.0 TOOLS", "color": C_EMBER},
+        {"val": "86 / 86", "label": "PASSING TOOL INTEGRATION TESTS", "color": C_INK}
+    ]
+    card_w = (ww - 48 - 3 * 16) // 4
+    for i, sc in enumerate(stat_cards):
+        cx = wx + 24 + i * (card_w + 16)
+        draw.rounded_rectangle([cx, content_y, cx + card_w, content_y + 86], radius=10, fill=C_SURFACE_ALT, outline=(255, 255, 255, 20), width=1)
+        draw.text((cx + 16, content_y + 14), sc["label"], fill=C_MUTED, font=f_small)
+        draw.text((cx + 16, content_y + 38), sc["val"], fill=sc["color"], font=f_big)
+
+    # Main Architecture Pipeline Box
+    pipe_y = content_y + 104
+    pipe_h = wh - (pipe_y - wy) - 24
+    draw.rounded_rectangle([wx + 24, pipe_y, wx + ww - 24, pipe_y + pipe_h], radius=12, fill=C_SURFACE, outline=(255, 255, 255, 25), width=1)
+    
+    # Left: AI Agent Copilot Interaction Stream (520px)
+    ai_w = 520
+    draw.rounded_rectangle([wx + 44, pipe_y + 20, wx + 44 + ai_w, pipe_y + pipe_h - 20], radius=10, fill=(13, 14, 19), outline=(255, 255, 255, 20), width=1)
+    draw.text((wx + 64, pipe_y + 36), "AWS BEDROCK AGENTCORE · COPILOT FLOW", fill=C_MUTED, font=f_small)
+    
+    # User message
+    draw.rounded_rectangle([wx + 64, pipe_y + 70, wx + 44 + ai_w - 20, pipe_y + 124], radius=8, fill=(28, 30, 42), outline=(255, 255, 255, 20), width=1)
+    draw.text((wx + 80, pipe_y + 82), "Slack User Query:", fill=C_CYAN, font=f_small)
+    draw.text((wx + 80, pipe_y + 100), '"What is the foil thickness spec for 2026 Chrome Refractors?"', fill=C_INK, font=f_head)
+
+    # Tool execution call
+    draw.rounded_rectangle([wx + 64, pipe_y + 138, wx + 44 + ai_w - 20, pipe_y + 220], radius=8, fill=(20, 22, 30), outline=(229, 72, 77, 100), width=1)
+    draw.text((wx + 80, pipe_y + 148), "DYNAMIC TOOL CALL: GET /api/v1/specs/foil-refractor", fill=C_EMBER, font=f_small)
+    draw.text((wx + 80, pipe_y + 168), "Router: Phoenix API -> RabbitMQ -> PostgreSQL Ecto query", fill=C_MUTED, font=f_small)
+    draw.text((wx + 80, pipe_y + 188), "Latency: 28.4ms | OpenAPI 3.0 Schema validated | 200 OK", fill=C_ACID_GREEN, font=f_small)
+
+    # AI Response
+    draw.rounded_rectangle([wx + 64, pipe_y + 234, wx + 44 + ai_w - 20, pipe_y + 330], radius=8, fill=(24, 26, 36), outline=(255, 255, 255, 20), width=1)
+    draw.text((wx + 80, pipe_y + 246), "AgentCore Response:", fill=C_ACID_GREEN, font=f_small)
+    draw.text((wx + 80, pipe_y + 268), "2026 Chrome Refractors use 35pt card stock with 12-micron", fill=C_INK, font=f_small)
+    draw.text((wx + 80, pipe_y + 288), "vacuum-metallized PET foil layer. Staging ID: #SPEC-84920.", fill=C_INK, font=f_small)
+
+    # Right: Technical Stack & Live Schema Metrics
+    right_x = wx + 44 + ai_w + 24
+    right_w = ww - ai_w - 112
+    draw.text((right_x, pipe_y + 36), "ENTERPRISE PLATFORM ARCHITECTURE", fill=C_MUTED, font=f_small)
+    
+    arch_items = [
+        {"layer": "Distributed API Layer", "tech": "Elixir / Phoenix LiveView 1.7", "desc": "Sub-millisecond routing, zero cold starts", "color": C_CYAN},
+        {"layer": "Message Bus", "tech": "RabbitMQ Event Pipeline", "desc": "Asynchronous job coordination & audit logging", "color": C_YELLOW},
+        {"layer": "Database & Relational Model", "tech": "PostgreSQL 16 with Ecto Queries", "desc": "82k manufacturing specs normalized in 3NF", "color": C_ACID_GREEN},
+        {"layer": "Agentic Integration", "tech": "AWS Bedrock AgentCore Runtime", "desc": "Runtime OpenAPI schema generation, no manual drift", "color": C_EMBER}
+    ]
+    for m, ai in enumerate(arch_items):
+        ay = pipe_y + 70 + m * 80
+        draw.rounded_rectangle([right_x, ay, right_x + right_w, ay + 68], radius=8, fill=C_SURFACE_ALT, outline=(255, 255, 255, 20), width=1)
+        draw.text((right_x + 16, ay + 12), ai["layer"], fill=ai["color"], font=f_head)
+        draw.text((right_x + 16, ay + 32), ai["tech"], fill=C_INK, font=f_small)
+        draw.text((right_x + 16, ay + 48), ai["desc"], fill=C_MUTED, font=f_small)
+
+    img.save('public/images/projects/fanatics.png', format='PNG', optimize=True)
+    print("Saved public/images/projects/fanatics.png")
+
+# ==============================================================================
+# 8. PROJECT MOCKUP 6: MFP COACH LOCAL-FIRST PIPELINE (1280 x 800)
+# ==============================================================================
+def generate_project_mfp():
+    print("Generating Project Mockup: MFP Coach (1280 x 800)...")
+    W, H = 1280, 800
+    img = Image.new('RGBA', (W, H), C_CANVAS)
+    draw = ImageDraw.Draw(img)
+    draw_dot_grid(draw, W, H, spacing=28, color=(255, 255, 255, 8))
+    draw_radial_glow(img, 1000, 240, 300, C_ACID_GREEN, max_alpha=45)
+    draw_radial_glow(img, 240, 520, 260, C_CYAN, max_alpha=40)
+
+    wx, wy, ww, wh = 48, 48, W - 96, H - 96
+    f_mono = get_font('mono', 13)
+    f_title = get_font('sans', 20, bold=True)
+    f_head = get_font('sans', 15, bold=True)
+    f_small = get_font('mono', 12)
+    f_big = get_font('mono', 28, bold=True)
+
+    draw_mac_window_header(draw, wx, wy, ww, wh, "mfp-coach.local — Local-First Fitness & Apple Health Pipeline", f_mono)
+
+    content_y = wy + 64
+
+    # KPI Top Bar
+    kpis = [
+        {"val": "44 Routes", "label": "FASTAPI ANALYTICS API", "color": C_CYAN},
+        {"val": "24 Metrics", "label": "APPLE HEALTH NORMALIZED", "color": C_ACID_GREEN},
+        {"val": "20 Tables", "label": "RELATIONAL SQL SCHEMA", "color": C_YELLOW},
+        {"val": "SHA-256", "label": "IDEMPOTENT MERGE ENGINE", "color": C_EMBER}
+    ]
+    card_w = (ww - 48 - 3 * 16) // 4
+    for i, kp in enumerate(kpis):
+        kx = wx + 24 + i * (card_w + 16)
+        draw.rounded_rectangle([kx, content_y, kx + card_w, content_y + 86], radius=10, fill=C_SURFACE_ALT, outline=(255, 255, 255, 20), width=1)
+        draw.text((kx + 16, content_y + 14), kp["label"], fill=C_MUTED, font=f_small)
+        draw.text((kx + 16, content_y + 38), kp["val"], fill=kp["color"], font=f_big)
+
+    # Main Grid: Health Stream Telemetry + Analysis Engine
+    body_y = content_y + 104
+    body_h = wh - (body_y - wy) - 24
+
+    # Left: Ingestion & Idempotency Pipeline (480px)
+    lw = 480
+    draw.rounded_rectangle([wx + 24, body_y, wx + 24 + lw, body_y + body_h], radius=10, fill=C_SURFACE, outline=(255, 255, 255, 20), width=1)
+    draw.text((wx + 44, body_y + 18), "APPLE WATCH SCHEDULED INGESTION PIPELINE", fill=C_MUTED, font=f_small)
+
+    steps = [
+        {"title": "iOS Shortcuts Trigger", "desc": "Nightly payload: Heart rate variability, sleep stages, active energy", "badge": "SUCCESS", "color": C_CYAN},
+        {"title": "SHA-256 Record Hashing", "desc": "Idempotent merge by timestamp: Zero duplicate days counted", "badge": "VERIFIED", "color": C_ACID_GREEN},
+        {"title": "FastAPI Normalization", "desc": "Maps unstructured Apple Health JSON to 20 normalized tables", "badge": "24 METRICS", "color": C_YELLOW},
+        {"title": "Local Docker / PostgreSQL", "desc": "Self-hosted telemetry database completely on-device without subscription", "badge": "LOCAL", "color": C_EMBER}
+    ]
+    for s_idx, st in enumerate(steps):
+        sy = body_y + 54 + s_idx * 94
+        draw.rounded_rectangle([wx + 40, sy, wx + 24 + lw - 16, sy + 82], radius=8, fill=C_SURFACE_ALT, outline=(255, 255, 255, 15), width=1)
+        draw.text((wx + 56, sy + 14), st["title"], fill=C_INK, font=f_head)
+        draw.text((wx + 24 + lw - 130, sy + 14), st["badge"], fill=st["color"], font=f_small)
+        draw.text((wx + 56, sy + 38), st["desc"], fill=C_MUTED, font=f_small)
+
+    # Right: Analytics & Readiness Dashboard
+    rx = wx + 24 + lw + 20
+    rw = ww - lw - 68
+    draw.rounded_rectangle([rx, body_y, rx + rw, body_y + body_h], radius=10, fill=C_SURFACE, outline=(255, 255, 255, 20), width=1)
+    draw.text((rx + 24, body_y + 18), "PHYSIOLOGICAL READINESS & ADAPTIVE TDEE", fill=C_MUTED, font=f_small)
+
+    # Top Metric Visual: Readiness Ring
+    draw.rounded_rectangle([rx + 24, body_y + 54, rx + rw - 24, body_y + 160], radius=8, fill=C_SURFACE_ALT, outline=(255, 255, 255, 15), width=1)
+    draw.text((rx + 44, body_y + 70), "COMPUTED READINESS SCORE", fill=C_MUTED, font=f_small)
+    draw.text((rx + 44, body_y + 94), "88 / 100 · Optimal", fill=C_ACID_GREEN, font=f_big)
+    draw.text((rx + 44, body_y + 130), "Based on 7-day HRV trend (64ms baseline) + deep sleep index (1h 42m)", fill=C_INK, font=f_small)
+
+    # Bottom Metric Visual: Adaptive Calorie Curve
+    draw.rounded_rectangle([rx + 24, body_y + 176, rx + rw - 24, body_y + body_h - 20], radius=8, fill=C_SURFACE_ALT, outline=(255, 255, 255, 15), width=1)
+    draw.text((rx + 44, body_y + 194), "ADAPTIVE ENERGY EXPENDITURE (TDEE)", fill=C_MUTED, font=f_small)
+    draw.text((rx + 44, body_y + 218), "2,680 kcal/day", fill=C_CYAN, font=f_big)
+    draw.text((rx + 44, body_y + 254), "Dynamic calculation replacing paid subscriptions with self-hosted math", fill=C_MUTED, font=f_small)
+
+    img.save('public/images/projects/mfp-coach.png', format='PNG', optimize=True)
+    print("Saved public/images/projects/mfp-coach.png")
+
 if __name__ == '__main__':
     generate_og_image()
     generate_project_transit()
     generate_project_server()
     generate_project_grading()
     generate_project_jobs()
+    generate_project_fanatics()
+    generate_project_mfp()
     generate_avatar()
     print("\nAll portfolio visual assets generated successfully!")

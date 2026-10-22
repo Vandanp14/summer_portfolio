@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Container from '../../components/ui/Container.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import ArrowLink from '../../components/ui/ArrowLink.astro';
+import ProjectRow from '../../components/work/ProjectRow.astro';
+import ProjectTable from '../../components/work/ProjectTable.astro';
+
+const all = await getCollection('projects');
+const flagship = all
+  .filter((entry) => entry.data.tier === 'flagship')
+  .sort((a, b) => a.data.order - b.data.order);
+const supporting = all
+  .filter((entry) => entry.data.tier === 'supporting')
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Work — Vandan Patel"
+  description="Four systems and six smaller builds: an internal AI assistant at Fanatics, a local-first fitness coach, a finance ledger, and daily games."
+>
+  <Container>
+    <header class="page-head">
+      <Eyebrow>Index · {all.length} projects</Eyebrow>
+      <h1>Work</h1>
+      <p class="page-lede">
+        Four systems I would defend in a design review, and six smaller builds that
+        taught me something specific. Every claim on these pages has a number behind
+        it.
+      </p>
+    </header>
+
+    <section aria-labelledby="flagship-heading">
+      <Eyebrow as="h2" id="flagship-heading" class="group-head">Systems</Eyebrow>
+      <div class="rows">
+        {flagship.map((entry, i) => <ProjectRow project={entry} index={i + 1} />)}
+      </div>
+    </section>
+
+    <section class="supporting-block" aria-labelledby="supporting-heading">
+      <Eyebrow as="h2" id="supporting-heading" class="group-head">Also built</Eyebrow>
+      <ProjectTable projects={supporting} />
+    </section>
+
+    <div class="page-foot">
+      <ArrowLink href="/contact" label="Get in touch" />
+      <p class="page-foot__note">
+        Case-study pages cover the four flagship systems. The six below link to the
+        same write-up format, shorter.
+      </p>
+    </div>
+  </Container>
+</Base>
+
+<style>
+  .page-head {
+    padding-block: clamp(3.5rem, 9vh, 7rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .page-lede {
+    margin-top: 1.25rem;
+    max-width: 56ch;
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .group-head {
+    margin-block: clamp(2.5rem, 6vw, 4rem) 1.25rem;
+  }
+
+  .rows {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .supporting-block {
+    margin-top: 0;
+  }
+
+  .page-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .page-foot__note {
+    max-width: 42ch;
+    font-size: 0.875rem;
+    color: var(--text-3);
+  }
+</style>

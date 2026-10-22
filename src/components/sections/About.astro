@@ -21,6 +21,22 @@ import { asset } from "../../lib/assets";
         <h2 id="about-title" data-reveal-title class="mt-8 font-display text-title text-ink">
           About
         </h2>
+        {
+          profile.avatar && (
+            <div class="mt-8">
+              <div class="relative h-20 w-20 overflow-hidden rounded-full border border-line bg-surface/60 shadow-lg shadow-black/40">
+                <img
+                  src={asset(profile.avatar)}
+                  alt={`${profile.name} emblem`}
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          )
+        }
       </header>
 
       <div class="lg:col-span-9">
