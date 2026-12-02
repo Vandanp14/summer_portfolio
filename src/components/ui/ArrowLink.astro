@@ -36,20 +36,21 @@ const resolved = isExternal ? href : route(href);
     min-height: 44px;
     color: var(--text-1);
     font-size: 0.9375rem;
+    font-weight: 500;
     text-decoration: none;
   }
 
   .arrow-link__label {
     border-bottom: 1px solid var(--border-strong);
     padding-bottom: 2px;
-    transition: border-color var(--dur-hover) var(--ease-out);
+    transition: border-color var(--dur-fast) var(--ease-out-expo);
   }
 
   .arrow-link__arrow {
     color: var(--text-3);
     transition:
-      transform var(--dur-hover) var(--ease-out),
-      color var(--dur-hover) var(--ease-out);
+      transform var(--dur-fast) var(--ease-out-expo),
+      color var(--dur-fast) var(--ease-out-expo);
   }
 
   .arrow-link:hover .arrow-link__label {
@@ -62,8 +63,9 @@ const resolved = isExternal ? href : route(href);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .arrow-link__arrow {
-      transition: color var(--dur-hover) linear;
+    .arrow-link__arrow,
+    .arrow-link__label {
+      transition: none;
     }
 
     .arrow-link:hover .arrow-link__arrow {

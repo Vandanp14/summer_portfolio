@@ -2,9 +2,8 @@
 /**
  * Base layout — the shell every route shares.
  *
- * Deliberately thin: fonts, tokens, a skip link, the header and footer. No
- * preloader, no overlay menu, no fixed canvas. Routes that animate load their
- * own motion; the archive route owns the dragon.
+ * Light default, dark toggle persisted. Thin: fonts, tokens, skip link,
+ * header, footer. Routes that animate load their own motion.
  */
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/geist-mono/wght.css";
@@ -23,12 +22,11 @@ interface Props {
 const {
   title = 'Vandan Patel — Software Engineer',
   description = 'Vandan Patel is a software engineer building production systems across React, Elixir, Python, and AWS.',
-  theme = 'dark',
+  theme = 'light',
 } = Astro.props;
 
-const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
+const themeColor = theme === 'light' ? '#FAFAF9' : '#0A0A0B';
 ---
-
 <!doctype html>
 <html lang="en" data-theme={theme}>
   <head>
@@ -69,7 +67,7 @@ const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
                 ? 'light'
                 : 'dark';
         } catch (error) {
-          theme = 'dark';
+          theme = 'light';
         }
         document.documentElement.dataset.theme = theme;
         document.documentElement.classList.add('has-js');
@@ -84,6 +82,10 @@ const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
       <slot />
     </main>
     <SiteFooter />
+    <script is:inline>
+      // Add .js class to html for reveal animations (no-JS sees all content)
+      document.documentElement.classList.add('js');
+    </script>
   </body>
 </html>
 
@@ -96,11 +98,11 @@ const themeColor = theme === 'light' ? '#F5F5F7' : '#050506';
     padding: 0.5rem 0.875rem;
     background: var(--surface-1);
     border: 1px solid var(--border-strong);
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     font-size: 0.875rem;
     color: var(--text-1);
     transform: translateY(-160%);
-    transition: transform var(--dur-hover) var(--ease-out);
+    transition: transform var(--dur-fast) var(--ease-out);
   }
 
   .skip-link:focus-visible {

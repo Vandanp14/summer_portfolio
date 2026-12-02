@@ -10,7 +10,7 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
   description="That route does not exist. Start from the work index instead."
 >
   <Container>
-    <header class="page-head">
+    <header class="page-head reveal">
       <Eyebrow>404</Eyebrow>
       <h1>Not found.</h1>
       <p class="page-lede">
@@ -19,13 +19,32 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
       </p>
     </header>
 
-    <div class="escape">
+    <div class="escape reveal">
       <ArrowLink href="/" label="Home" />
       <ArrowLink href="/work" label="Work" />
       <ArrowLink href="/archive/night-fury" label="Archive: Night Fury" />
     </div>
   </Container>
 </Base>
+
+<script>
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  if (!prefersReduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.page-head, .escape').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.page-head, .escape').forEach(el => el.classList.add('in'));
+  }
+</script>
 
 <style>
   .page-head {
@@ -37,6 +56,7 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
     font-size: clamp(2.5rem, 8vw, 6rem);
     line-height: 0.96;
     letter-spacing: -0.045em;
+    font-weight: 800;
   }
 
   .page-lede {
@@ -50,9 +70,16 @@ import ArrowLink from '../components/ui/ArrowLink.astro';
   .escape {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.5rem;
     padding-block: 1.5rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-head, .escape {
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>

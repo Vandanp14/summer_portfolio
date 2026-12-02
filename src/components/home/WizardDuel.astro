@@ -1,0 +1,204 @@
+---
+import { site } from '../../data/site';
+import { route } from '../../lib/routes';
+---
+
+<section class="duel" data-wizard-duel aria-labelledby="duel-title">
+  <div class="duel__stage" data-duel-stage>
+    <div class="duel__fallback" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="duel-haze"><stop stop-color="#6f4329" stop-opacity=".3"/><stop offset="1" stop-color="#08090d" stop-opacity="0"/></radialGradient>
+          <linearGradient id="duel-spell"><stop stop-color="#f3d69a"/><stop offset=".48" stop-color="#fff7d8"/><stop offset="1" stop-color="#a5e5b4"/></linearGradient>
+          <linearGradient id="duel-robe" x2="0" y2="1"><stop stop-color="#3a2c3e"/><stop offset="1" stop-color="#11131a"/></linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="#08090d"/>
+        <ellipse cx="720" cy="470" rx="620" ry="390" fill="url(#duel-haze)"/>
+        <g fill="#10121a" opacity=".9">
+          <path d="M0 520h145v-90h38v-92h18v92h38v90h60v-150h22v-80h16v80h22v150h90v-210h38v-98h18v98h38v210h90v-140h24v-78h12v78h24v140h220v-180h28v-85h16v85h28v180h118v-130h24v-70h14v70h24v130h120v380H0z"/>
+          <path d="M130 325 202 230l70 95zm362-23 78-104 78 104zm427 33 60-85 60 85zm240 38 52-72 52 72z"/>
+        </g>
+        <g fill="#e7b866" opacity=".76">
+          <circle cx="194" cy="475" r="3"/><circle cx="580" cy="382" r="3"/><circle cx="984" cy="430" r="3"/><circle cx="1221" cy="490" r="3"/>
+        </g>
+        <g fill="url(#duel-robe)">
+          <path d="M574 736q14-210 67-253l32-24h74l32 24q53 43 67 253l-92 34h-88z"/>
+          <path d="M969 746q15-206 68-253l30-24h72l33 24q49 48 70 253l-91 29h-90z"/>
+        </g>
+        <g fill="#e2b995">
+          <ellipse cx="710" cy="410" rx="52" ry="65"/><ellipse cx="1103" cy="410" rx="49" ry="65" fill="#c6b8b2"/>
+        </g>
+        <g fill="#18161a">
+          <path d="M659 413q-20-92 50-105 53 2 59 52l-17-13-10-22-20 17-28-14-23 24-8 62z"/>
+          <path d="M1053 398q-12-79 49-92 63 13 55 94l-20-14-21-2-17 13-18-8-20 16z"/>
+        </g>
+        <g fill="none" stroke="#17171b" stroke-width="6">
+          <circle cx="691" cy="410" r="18"/><circle cx="731" cy="410" r="18"/><path d="M709 410h-4m44 0 15-5"/>
+        </g>
+        <path d="m694 333 9 18-12 13" fill="none" stroke="#a84e3f" stroke-width="4"/>
+        <g stroke-linecap="round">
+          <path d="M770 482 878 427" stroke="#b9894d" stroke-width="8"/>
+          <path d="M1054 482 944 427" stroke="#a68257" stroke-width="8"/>
+          <path d="M878 427 941 427" stroke="url(#duel-spell)" stroke-width="7"/>
+          <path d="M878 427 941 427" stroke="#fff4cc" stroke-width="22" opacity=".2"/>
+        </g>
+        <circle cx="910" cy="427" r="18" fill="#fff1c7" opacity=".55"/>
+      </svg>
+    </div>
+    <canvas class="duel__canvas" data-duel-canvas aria-hidden="true"></canvas>
+    <div class="duel__veil" aria-hidden="true"></div>
+
+    <header class="duel__identity">
+      <p class="duel__eyebrow">Software engineer <span>·</span> {site.location} <span>·</span> Graduating Dec 2026</p>
+      <h1 id="duel-title">{site.name}</h1>
+      <p class="duel__lede">{site.positioning}</p>
+      <nav class="duel__actions" data-duel-actions aria-label="Portfolio introduction">
+        <a class="duel__button" href={route('/work')}>View work <span aria-hidden="true">↗</span></a>
+        <a class="duel__quiet" href={site.links.resume} target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="duel__proof">{site.proof.join(' · ')}</p>
+    </header>
+
+    <div class="duel__names" aria-hidden="true">
+      <span data-duel-harry-label>Harry</span>
+      <span data-duel-voldemort-label>Voldemort</span>
+    </div>
+    <p class="duel__spell-caption" data-duel-caption aria-hidden="true">Two paths. One point of impact.</p>
+    <a class="duel__scroll" href="#selected-work">
+      <span>Scroll to begin</span>
+      <span class="duel__scroll-line" aria-hidden="true"></span>
+    </a>
+    <span class="duel__counter" aria-hidden="true">01 <i>—</i> 03</span>
+  </div>
+</section>
+
+<script>
+  import { canRun3D } from '../../lib/dragon-flight/capability';
+
+  const root = document.querySelector<HTMLElement>('[data-wizard-duel]');
+  const canvas = root?.querySelector<HTMLCanvasElement>('[data-duel-canvas]');
+
+  // Avoid downloading Three.js when motion, hardware, or graphics support is unavailable.
+  if (root && canvas && canRun3D()) {
+    void import('../../lib/wizard-duel').then(({ mountWizardDuel }) => {
+      mountWizardDuel(root, canvas);
+    });
+  }
+</script>
+
+<style>
+  .duel {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    background: #08090d;
+    color: #f6f0e5;
+  }
+
+  .duel__stage {
+    position: relative;
+    top: 0;
+    isolation: isolate;
+    height: 100svh;
+    min-height: inherit;
+    overflow: hidden;
+    background: #08090d;
+  }
+
+  .duel[data-duel-live] { height: 300svh; min-height: 1700px; }
+  .duel[data-duel-live] .duel__stage { position: sticky; min-height: 620px; }
+
+  .duel__canvas,
+  .duel__fallback,
+  .duel__veil {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .duel__canvas { z-index: 0; display: block; }
+  .duel__fallback { z-index: 0; transition: opacity var(--t-slow) var(--ease-out); }
+  .duel[data-duel-live] .duel__fallback { opacity: 0; }
+  .duel__fallback svg { display: block; width: 100%; height: 100%; }
+
+  .duel__veil {
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(8,9,13,.78), rgba(8,9,13,.12) 52%, rgba(8,9,13,.18)), linear-gradient(0deg, rgba(8,9,13,.78), transparent 30%, rgba(8,9,13,.24));
+  }
+
+  .duel__identity {
+    position: absolute;
+    z-index: 2;
+    top: clamp(7rem, 16vh, 10rem);
+    left: clamp(1.5rem, 8vw, 8rem);
+    width: min(37rem, 47vw);
+    pointer-events: none;
+  }
+
+  .duel__eyebrow,
+  .duel__counter,
+  .duel__scroll,
+  .duel__names,
+  .duel__spell-caption {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+  }
+
+  .duel__eyebrow { color: rgba(246,240,229,.62); font-size: .68rem; }
+  .duel__eyebrow span { color: #d7b679; padding-inline: .4rem; }
+  .duel h1 {
+    margin-top: 1.15rem;
+    font-family: var(--font-display, var(--font-sans));
+    font-size: clamp(3.4rem, 8vw, 7.4rem);
+    font-weight: 500;
+    letter-spacing: -.065em;
+    line-height: .92;
+    text-shadow: 0 2px 30px rgba(0,0,0,.3);
+  }
+  .duel__lede { max-width: 38ch; margin-top: 1.25rem; color: rgba(246,240,229,.74); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; }
+  .duel__actions { display: flex; align-items: center; gap: 1.35rem; margin-top: 2rem; pointer-events: auto; }
+  .duel__button { display: inline-flex; min-height: 48px; align-items: center; gap: 1rem; padding: .7rem 1.1rem; border: 1px solid rgba(234,207,158,.66); background: rgba(16,16,19,.64); color: #f6f0e5; font-size: .9rem; transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .duel__button:hover { border-color: #f0d6a3; background: rgba(67,49,31,.72); }
+  .duel__button:active { transform: scale(.985); }
+  .duel__button:focus-visible, .duel__quiet:focus-visible, .duel__scroll:focus-visible { outline: 2px solid #f0d6a3; outline-offset: 4px; }
+  .duel__quiet { padding: .5rem 0; color: rgba(246,240,229,.78); font-size: .875rem; text-underline-offset: 4px; }
+  .duel__quiet:hover { color: #f0d6a3; text-decoration: underline; }
+  .duel__proof { margin-top: 1.35rem; color: rgba(246,240,229,.54); font-family: var(--font-mono); font-size: .61rem; letter-spacing: .065em; line-height: 1.8; text-transform: uppercase; }
+
+  .duel__names { position: absolute; z-index: 2; inset: 50% clamp(1.5rem, 8vw, 8rem) auto; display: flex; justify-content: space-between; color: rgba(246,240,229,.55); font-size: .62rem; opacity: 0; transform: translateY(20px); pointer-events: none; }
+  .duel__spell-caption { position: absolute; z-index: 2; left: 50%; top: 67%; color: #ead9b6; font-size: .68rem; opacity: 0; transform: translate(-50%, 10px); white-space: nowrap; pointer-events: none; }
+  .duel__scroll { position: absolute; z-index: 2; right: clamp(1.5rem, 8vw, 8rem); bottom: 2.75rem; display: grid; justify-items: center; gap: .75rem; color: rgba(246,240,229,.7); font-size: .57rem; text-decoration: none; }
+  .duel__scroll-line { width: 1px; height: 3rem; background: linear-gradient(#d7b679, rgba(215,182,121,0)); transform-origin: top; }
+  .duel__counter { position: absolute; z-index: 2; bottom: 2.75rem; left: clamp(1.5rem, 8vw, 8rem); color: rgba(246,240,229,.45); font-size: .63rem; }
+  .duel__counter i { padding-inline: .35rem; color: #d7b679; font-style: normal; }
+
+  @media (max-width: 700px) {
+    .duel { min-height: 560px; }
+    .duel[data-duel-live] { height: 260svh; min-height: 1500px; }
+    .duel__stage { min-height: 560px; }
+    .duel__identity { top: 12vh; left: 1.25rem; width: calc(100% - 2.5rem); }
+    .duel h1 { max-width: 7ch; font-size: clamp(3.4rem, 16vw, 5.4rem); }
+    .duel__lede { max-width: 34ch; font-size: 1rem; }
+    .duel__veil { background: linear-gradient(180deg, rgba(8,9,13,.62), rgba(8,9,13,.08) 48%, rgba(8,9,13,.68)); }
+    .duel__names { inset-inline: 1.25rem; top: 62%; font-size: .55rem; }
+    .duel__spell-caption { top: 74%; font-size: .55rem; }
+    .duel__scroll { right: 1.25rem; bottom: 1.5rem; }
+    .duel__counter { left: 1.25rem; bottom: 1.5rem; }
+  }
+
+  @media (max-height: 700px) and (min-width: 701px) {
+    .duel__identity { top: 6rem; }
+    .duel h1 { font-size: clamp(3.2rem, 7vw, 5.8rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .duel { height: auto; min-height: 0; }
+    .duel__stage { position: relative; min-height: min(100svh, 760px); }
+    .duel__canvas, .duel__names, .duel__spell-caption { display: none; }
+    .duel__fallback { opacity: 1 !important; }
+    .duel__scroll { display: none; }
+  }
+</style>

@@ -1,64 +1,118 @@
 /**
- * Design tokens — one source of truth for both modes.
+ * Design tokens — Palantir-style light default, dark toggle.
  *
- * Dark is the default canvas. `[data-theme='light']` inverts the page for the
- * L3 engineering pages, where the light sheet is the signal that you have gone
- * into the engine room. Nothing else uses the light set.
+ * Light is the default canvas. `[data-theme='dark']` inverts for dark mode.
+ * One accent: Palantir blue. No gradients, no Night Fury red.
  */
 
 :root {
-  /* Surfaces and ink */
-  --bg: #050506;
-  --surface-1: #0b0b0c;
-  --surface-2: #121214;
-  --text-1: #f5f5f7;
-  --text-2: #a1a1aa;
-  /* 5.5:1 on --bg. The previous #71717a measured 4.19:1 and failed AA for the
-     11px mono labels that use it. Tertiary still reads as tertiary. */
-  --text-3: #85858e;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  /* Canvas & surfaces — light default */
+  --bg: #FAFAF9;
+  --surface-1: #FFFFFF;
+  --surface-2: #F2F2EF;
+  --surface-3: #E8E8E4;
+  --surface-raised: #FFFFFF;
 
-  /* The one accent. Functional only — active nav, link hover, one metric. */
-  --signal: #ff4438;
+  /* Text */
+  --text-1: #111113;
+  --text-2: #55555C;
+  --text-3: #767680;
+  --text-disabled: #A8A8B0;
 
-  /* Type */
+  /* Borders — dark-alpha, never bright */
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  /* Palantir blue — the one accent. Functional only. */
+  --signal: #0066CC;
+  --signal-hover: #0052A3;
+  --signal-soft: rgba(0, 102, 204, 0.12);
+
+  /* Status */
+  --positive: #059669;
+  --warning:  #D97706;
+  --negative: #DC2626;
+  --info:     #0066CC;
+
+  /* Shadows — soft, used with borders, never alone */
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-panel: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-raised: 0 16px 48px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+
+  /* Type — Geist Variable for everything */
   --type-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --type-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --dur-press: 140ms;
-  --dur-hover: 160ms;
-  --dur-page: 220ms;
-  --dur-reveal: 700ms;
+  /* Motion tokens — from motion-craft */
+  --t-micro:     120ms;
+  --t-instant:   100ms;
+  --t-fast:      180ms;
+  --t-base:      250ms;
+  --t-medium:    450ms;
+  --t-slow:      600ms;
+  --t-story:     800ms;
+  --t-cinematic: 900ms;
 
-  /* Geometry */
-  --r-tile: 20px;
-  --r-plate: 16px;
+  --ease-standard:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart:  cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-luxe:       cubic-bezier(0.2, 1, 0.2, 1);
+  --ease-apple:      cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-in-out:     cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-productive: cubic-bezier(0.2, 0, 0.38, 0.9);
+
+  --d-micro:  2px;
+  --d-hover:  4px;
+  --d-rise:   16px;
+  --d-reveal: 24px;
+
+  /* Geometry — Editorial Premium mode radii */
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-panel: 24px;
   --r-pill: 999px;
+
   --max: 1280px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section: clamp(6rem, 12vw, 10rem);
 
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0A0A0B;
+  --surface-1: #141416;
+  --surface-2: #1C1C1F;
+  --surface-3: #242428;
+  --surface-raised: #2A2A2F;
+
+  --text-1: #F5F5F7;
+  --text-2: #A1A1AA;
+  --text-3: #71717A;
+  --text-disabled: #55555C;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Palantir blue on dark — brighter for contrast */
+  --signal: #4DA3FF;
+  --signal-hover: #7DB9FF;
+  --signal-soft: rgba(77, 163, 255, 0.18);
+
+  --shadow-card:  0 2px 8px rgba(0,0,0,0.30), 0 1px 2px rgba(0,0,0,0.20);
+  --shadow-panel: 0 8px 32px rgba(0,0,0,0.40), 0 2px 8px rgba(0,0,0,0.25);
+  --shadow-raised: 0 16px 48px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.30);
+
   color-scheme: dark;
 }
 
-[data-theme="light"] {
-  --bg: #f5f5f7;
-  --surface-1: #ffffff;
-  --surface-2: #eeeef1;
-  --text-1: #1d1d1f;
-  --text-2: #515154;
-  --text-3: #6e6e73;
-  --border: rgba(0, 0, 0, 0.09);
-  --border-strong: rgba(0, 0, 0, 0.16);
-
-  /* #ff4438 measures 3.1:1 on the light sheet and fails AA as text. The light
-     accent keeps the hue and drops the lightness to 5.1:1, so active nav and
-     inline links stay readable on paper. */
-  --signal: #c8261b;
-
-  color-scheme: light;
+/* Reduced motion — global baseline */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

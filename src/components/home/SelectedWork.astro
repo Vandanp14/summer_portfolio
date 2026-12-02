@@ -11,7 +11,7 @@ const featured = (await getCollection('projects'))
   .slice(0, 2);
 ---
 
-<section class="selected u-section" aria-labelledby="selected-heading">
+<section id="selected-work" class="selected u-section" aria-labelledby="selected-heading">
   <Container>
     <div class="selected__head">
       <Eyebrow as="h2" class="selected__eyebrow" id="selected-heading">Selected work</Eyebrow>
